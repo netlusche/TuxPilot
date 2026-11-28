@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Install MacPilot for the current user (no root, no AUR, nothing system-wide)
-# MacPilot für den aktuellen Benutzer installieren (ohne root, ohne AUR)
+# Install TuxPilot for the current user (no root, no AUR, nothing system-wide)
+# TuxPilot für den aktuellen Benutzer installieren (ohne root, ohne AUR)
 #   ./install.sh              install or update / installieren oder aktualisieren
 #   ./install.sh --uninstall  remove / entfernen
 set -euo pipefail
 
-APP_ID="de.frankie.MacPilot"
+APP_ID="io.github.netlusche.TuxPilot"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 BIN="$HOME/.local/bin"
-TARGET="$DATA/macpilot"
+TARGET="$DATA/tuxpilot"
 DESKTOP="$DATA/applications/$APP_ID.desktop"
 ICON="$DATA/icons/hicolor/scalable/apps/$APP_ID.svg"
 
@@ -50,10 +50,10 @@ refresh_caches() {
 }
 
 if [[ "${1:-}" == "--uninstall" ]]; then
-    rm -rf "$TARGET" "$BIN/macpilot" "$DESKTOP" "$ICON"
+    rm -rf "$TARGET" "$BIN/tuxpilot" "$DESKTOP" "$ICON"
     refresh_caches
-    msg "MacPilot wurde entfernt. Einstellungen liegen noch in ~/.config/macpilot (darfst du löschen)." \
-        "MacPilot has been removed. Your settings are still in ~/.config/macpilot (feel free to delete them)."
+    msg "TuxPilot wurde entfernt. Einstellungen liegen noch in ~/.config/tuxpilot (darfst du löschen)." \
+        "TuxPilot has been removed. Your settings are still in ~/.config/tuxpilot (feel free to delete them)."
     exit 0
 fi
 
@@ -73,8 +73,8 @@ PY
 CHECK=$?
 set -e
 if [[ $CHECK -eq 2 ]]; then
-    msg "\nDeine libadwaita ist zu alt, MacPilot braucht Version 1.4 oder neuer.\nDas haben z. B. Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 40 und aktuelles Arch/Manjaro." \
-        "\nYour libadwaita is too old, MacPilot needs version 1.4 or newer.\nFor example Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 40 and current Arch/Manjaro have it."
+    msg "\nDeine libadwaita ist zu alt, TuxPilot braucht Version 1.4 oder neuer.\nDas haben z. B. Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 40 und aktuelles Arch/Manjaro." \
+        "\nYour libadwaita is too old, TuxPilot needs version 1.4 or newer.\nFor example Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 40 and current Arch/Manjaro have it."
     exit 1
 elif [[ $CHECK -ne 0 ]]; then
     msg "\nEs fehlen Pakete (alle aus den offiziellen Repos). Bitte einmal ausführen:\n" \
@@ -95,24 +95,24 @@ fi
 
 msg "→ Kopiere Programmdateien nach $TARGET" "→ Copying program files to $TARGET"
 mkdir -p "$TARGET" "$BIN" "$(dirname "$DESKTOP")" "$(dirname "$ICON")"
-install -m755 "$SRC/macpilot.py" "$TARGET/macpilot.py"
+install -m755 "$SRC/tuxpilot.py" "$TARGET/tuxpilot.py"
 for dir in icons locale; do
     rm -rf "${TARGET:?}/$dir"
     cp -r "$SRC/$dir" "$TARGET/$dir"
 done
 install -m644 "$SRC/$APP_ID.svg" "$ICON"
-ln -sf "$TARGET/macpilot.py" "$BIN/macpilot"
+ln -sf "$TARGET/tuxpilot.py" "$BIN/tuxpilot"
 
 msg "→ Lege Starter im App-Menü an" "→ Adding launcher to the app menu"
 cat > "$DESKTOP" <<DESK
 [Desktop Entry]
 Type=Application
-Name=MacPilot
+Name=TuxPilot
 GenericName=System Control Center
 GenericName[de]=Systemzentrale
 Comment=Battery, temperatures, fans, brightness and system maintenance for your Intel MacBook
 Comment[de]=Akku, Temperaturen, Lüfter, Helligkeit und Systempflege für dein Intel-MacBook
-Exec=$TARGET/macpilot.py
+Exec=$TARGET/tuxpilot.py
 Icon=$APP_ID
 Terminal=false
 Categories=System;Monitor;GTK;
@@ -125,5 +125,5 @@ DESK
 refresh_caches
 
 echo
-msg "✓ Fertig. Starte MacPilot über das App-Menü (Super-Taste, »MacPilot« tippen)\n  oder im Terminal mit: $TARGET/macpilot.py" \
-    "✓ Done. Start MacPilot from the app menu (press Super, type “MacPilot”)\n  or in a terminal: $TARGET/macpilot.py"
+msg "✓ Fertig. Starte TuxPilot über das App-Menü (Super-Taste, »TuxPilot« tippen)\n  oder im Terminal mit: $TARGET/tuxpilot.py" \
+    "✓ Done. Start TuxPilot from the app menu (press Super, type “TuxPilot”)\n  or in a terminal: $TARGET/tuxpilot.py"

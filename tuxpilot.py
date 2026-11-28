@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-# MacPilot – control center for Intel MacBooks (up to 2015) running Linux
+# TuxPilot – control center for Intel MacBooks (up to 2015) running Linux
 #
 # Native GTK4/libadwaita app, only packages from the official distribution repos.
 # Dependencies per distribution: see README.md or run ./install.sh
 #
-# Usage:  macpilot              start the app
-#         macpilot --diagnose   print detected sensors and devices in the terminal
+# Usage:  tuxpilot              start the app
+#         tuxpilot --diagnose   print detected sensors and devices in the terminal
 
 import gettext
 import json
@@ -28,23 +28,23 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 import cairo  # noqa: E402
 
-APP_ID = "de.frankie.MacPilot"
-APP_NAME = "MacPilot"
-VERSION = "1.2.0"
+APP_ID = "io.github.netlusche.TuxPilot"
+APP_NAME = "TuxPilot"
+VERSION = "1.0.0"
 
-SYS = os.environ.get("MACPILOT_SYSFS", "/sys")
+SYS = os.environ.get("TUXPILOT_SYSFS", "/sys")
 TICK_SECONDS = 2
 HISTORY_LEN = 90  # 90 × 2 s = 3 Minuten Verlauf
 APPLE_CYCLE_LIMIT = 1000  # Apple-Richtwert für MacBooks ab 2010
 HERE = os.path.dirname(os.path.realpath(__file__))
-CONFIG_PATH = os.path.join(GLib.get_user_config_dir(), "macpilot", "config.json")
+CONFIG_PATH = os.path.join(GLib.get_user_config_dir(), "tuxpilot", "config.json")
 
 
 # --------------------------------------------------------------------------- Sprache (gettext)
 
 _TRANSLATION = gettext.NullTranslations()
 LANG = "en"
-LOCALE_DIRS = [os.path.join(HERE, "locale"), os.path.join(GLib.get_user_data_dir(), "macpilot", "locale")]
+LOCALE_DIRS = [os.path.join(HERE, "locale"), os.path.join(GLib.get_user_data_dir(), "tuxpilot", "locale")]
 SUPPORTED_LANGS = ("en", "de")
 
 
@@ -71,8 +71,8 @@ def system_language():
 
 def translation_for(lang):
     for d in LOCALE_DIRS:
-        if os.path.isfile(os.path.join(d, lang, "LC_MESSAGES", "macpilot.mo")):
-            return gettext.translation("macpilot", localedir=d, languages=[lang])
+        if os.path.isfile(os.path.join(d, lang, "LC_MESSAGES", "tuxpilot.mo")):
+            return gettext.translation("tuxpilot", localedir=d, languages=[lang])
     return gettext.NullTranslations()
 
 
@@ -1343,7 +1343,7 @@ class OverviewPage:
         self.quick_label = Gtk.Label(css_classes=["caption", "dim-label", "numeric"], xalign=0, wrap=True)
         head.append(self.quick_label)
         if not is_apple_hardware():
-            head.append(Gtk.Label(label=_("MacPilot is built for Intel MacBooks up to 2015, "
+            head.append(Gtk.Label(label=_("TuxPilot is built for Intel MacBooks up to 2015, "
                                           "some areas stay empty on this device."),
                                   css_classes=["caption", "dim-label"], xalign=0, wrap=True))
         outer.append(head)
@@ -1565,7 +1565,7 @@ class ThermalPage:
         self.page.add(self.temp_group)
 
         warn = Adw.PreferencesGroup(title=_("Heat warning"),
-                                    description=_("Desktop notification while MacPilot is running"))
+                                    description=_("Desktop notification while TuxPilot is running"))
         self.sw_warn = Adw.SwitchRow(title=_("Warn at high CPU temperature"))
         self.sw_warn.set_active(win.config["heat_warning"])
         self.sw_warn.connect("notify::active", self._on_warn)
@@ -1596,7 +1596,7 @@ class ThermalPage:
             self.fan_rows = {}
             for i, f in enumerate(fans):
                 row = Adw.ActionRow(title=Hwmon.pretty_fan(f, i, len(fans)))
-                row.add_prefix(Gtk.Image(icon_name="macpilot-fan-symbolic"))
+                row.add_prefix(Gtk.Image(icon_name="tuxpilot-fan-symbolic"))
                 bar = Gtk.LevelBar(min_value=0, max_value=1, valign=Gtk.Align.CENTER, width_request=180)
                 for name in ("low", "high", "full"):
                     bar.remove_offset_value(name)
@@ -1732,7 +1732,7 @@ class StoragePage:
         self._drive_rows = []
         if isinstance(drv, Exception) or drv is None:
             row = Adw.ActionRow(title=_("udisks2 is not available"),
-                                subtitle=_("Without udisks2 MacPilot can’t read drive health data."))
+                                subtitle=_("Without udisks2 TuxPilot can’t read drive health data."))
             self.drive_group.add(row)
             self._drive_rows.append(row)
             return
@@ -2038,7 +2038,7 @@ class ControlsPage:
 
         self.sw_awake = Adw.SwitchRow(title=_("Stay awake"),
                                       subtitle=_("Prevents screen lock and suspend while active"))
-        self.sw_awake.add_prefix(Gtk.Image(icon_name="macpilot-coffee-symbolic"))
+        self.sw_awake.add_prefix(Gtk.Image(icon_name="tuxpilot-coffee-symbolic"))
         self.sw_awake.connect("notify::active", self._on_awake)
         self._cookie = 0
         g2.add(self.sw_awake)
@@ -2080,7 +2080,7 @@ class ControlsPage:
         app = self.win.get_application()
         if sw.get_active() and not self._cookie:
             self._cookie = app.inhibit(self.win, Gtk.ApplicationInhibitFlags.IDLE |
-                                       Gtk.ApplicationInhibitFlags.SUSPEND, _("MacPilot: Stay awake"))
+                                       Gtk.ApplicationInhibitFlags.SUSPEND, _("TuxPilot: Stay awake"))
             self.win.toast(_("Your Mac stays awake until you switch this off again"))
         elif not sw.get_active() and self._cookie:
             app.uninhibit(self._cookie)
@@ -2119,7 +2119,7 @@ class ProcessPage:
             lbl = value_label()
             lbl.set_width_chars(9)
             lbl.set_xalign(1)
-            btn = Gtk.Button(icon_name="macpilot-stop-symbolic", valign=Gtk.Align.CENTER,
+            btn = Gtk.Button(icon_name="tuxpilot-stop-symbolic", valign=Gtk.Align.CENTER,
                              css_classes=["flat", "circular"], tooltip_text=_("End process"))
             row.add_suffix(lbl)
             row.add_suffix(btn)
@@ -2206,7 +2206,7 @@ class MaintenancePage:
         self.r_cache = self.r_cache2 = None
         if self.backend:
             clean = self.backend.clean_action()
-            self.r_cache = self._action_row(_("Package cache"), "macpilot-package-symbolic",
+            self.r_cache = self._action_row(_("Package cache"), "tuxpilot-package-symbolic",
                                             clean[1] if clean else _("Delete old versions"),
                                             lambda: self._run_backend(self.backend.clean_action(), self.r_cache))
             g.add(self.r_cache)
@@ -2214,19 +2214,19 @@ class MaintenancePage:
             if clean2 or isinstance(self.backend, PacmanBackend):
                 title = clean2[0] if clean2 else _("Cache of uninstalled packages")
                 label = clean2[3] if clean2 else _("Remove")
-                self.r_cache2 = self._action_row(title, "macpilot-package-symbolic", label,
+                self.r_cache2 = self._action_row(title, "tuxpilot-package-symbolic", label,
                                                  lambda: self._run_backend2(self.backend.clean2_action(),
                                                                             self.r_cache2))
                 g.add(self.r_cache2)
-        self.r_journal = self._action_row(_("System journal"), "macpilot-journal-symbolic",
+        self.r_journal = self._action_row(_("System journal"), "tuxpilot-journal-symbolic",
                                           _("Shrink to 200 MB"), self._vacuum_journal)
-        self.r_thumbs = self._action_row(_("Thumbnail cache"), "macpilot-image-symbolic",
+        self.r_thumbs = self._action_row(_("Thumbnail cache"), "tuxpilot-image-symbolic",
                                          _("Empty"), self._clear_thumbs, privileged=False)
         g.add(self.r_journal)
         g.add(self.r_thumbs)
         self.r_flatpak = None
         if Flatpak.available():
-            self.r_flatpak = self._action_row(_("Unused Flatpak runtimes"), "macpilot-package-symbolic",
+            self.r_flatpak = self._action_row(_("Unused Flatpak runtimes"), "tuxpilot-package-symbolic",
                                               _("Remove"), self._clean_flatpak, privileged=False)
             g.add(self.r_flatpak)
         page.add(g)
@@ -2239,7 +2239,7 @@ class MaintenancePage:
                 desc += "\n" + self.backend.orphan_warning
             g2 = Adw.PreferencesGroup(title=_("Orphaned packages"), description=desc)
             self.orphans = Adw.ExpanderRow(title=_("Checking …"))
-            self.orphans.add_prefix(Gtk.Image(icon_name="macpilot-package-symbolic"))
+            self.orphans.add_prefix(Gtk.Image(icon_name="tuxpilot-package-symbolic"))
             copy = Gtk.Button(label=_("Copy command"), valign=Gtk.Align.CENTER, css_classes=["flat"])
             copy.connect("clicked", self._copy_orphan_cmd)
             self.orphans.add_suffix(copy)
@@ -2257,7 +2257,7 @@ class MaintenancePage:
         btn = Gtk.Button(valign=Gtk.Align.CENTER, css_classes=["pill-small"])
         content = Gtk.Box(spacing=6)
         if privileged:
-            content.append(Gtk.Image(icon_name="macpilot-shield-symbolic"))
+            content.append(Gtk.Image(icon_name="tuxpilot-shield-symbolic"))
         content.append(Gtk.Label(label=label))
         btn.set_child(content)
         btn.connect("clicked", lambda *_a: cb())
@@ -2466,14 +2466,14 @@ class MainWindow(Adw.ApplicationWindow):
             "processes": ProcessPage(self),
             "maintenance": MaintenancePage(self),
         }
-        for key, title, icon in (("overview", _("Overview"), "macpilot-gauge-symbolic"),
-                                 ("battery", _("Battery"), "macpilot-battery-symbolic"),
-                                 ("thermal", _("Thermals"), "macpilot-thermo-symbolic"),
-                                 ("storage", _("Storage"), "macpilot-disk-symbolic"),
-                                 ("network", _("Network"), "macpilot-network-symbolic"),
-                                 ("controls", _("Controls"), "macpilot-sliders-symbolic"),
-                                 ("processes", _("Processes"), "macpilot-list-symbolic"),
-                                 ("maintenance", _("Cleanup"), "macpilot-broom-symbolic")):
+        for key, title, icon in (("overview", _("Overview"), "tuxpilot-gauge-symbolic"),
+                                 ("battery", _("Battery"), "tuxpilot-battery-symbolic"),
+                                 ("thermal", _("Thermals"), "tuxpilot-thermo-symbolic"),
+                                 ("storage", _("Storage"), "tuxpilot-disk-symbolic"),
+                                 ("network", _("Network"), "tuxpilot-network-symbolic"),
+                                 ("controls", _("Controls"), "tuxpilot-sliders-symbolic"),
+                                 ("processes", _("Processes"), "tuxpilot-list-symbolic"),
+                                 ("maintenance", _("Cleanup"), "tuxpilot-broom-symbolic")):
             self.stack.add_titled_with_icon(self.pages[key].widget, key, title, icon)
         self.stack.connect("notify::visible-child-name", self._on_page)
 
@@ -2487,7 +2487,7 @@ class MainWindow(Adw.ApplicationWindow):
         langs.append("English", "win.language::en")
         menu.append_submenu(_("Language"), langs)
         sec = Gio.Menu()
-        sec.append(_("About MacPilot"), "app.about")
+        sec.append(_("About TuxPilot"), "app.about")
         sec.append(_("Quit"), "app.quit")
         menu.append_section(None, sec)
         header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu,
@@ -2540,7 +2540,7 @@ class MainWindow(Adw.ApplicationWindow):
         save_config(self.config)
         target = lang if lang in SUPPORTED_LANGS else system_language()
         t = translation_for(target) if target != "en" else gettext.NullTranslations()
-        self.toast(t.gettext("Restart MacPilot to switch the language."))
+        self.toast(t.gettext("Restart TuxPilot to switch the language."))
 
     def _on_page(self, *_a):
         name = self.stack.get_visible_child_name()
@@ -2573,7 +2573,7 @@ class MainWindow(Adw.ApplicationWindow):
             try:
                 self.pages[key].update(d)
             except Exception as exc:  # noqa: BLE001 – eine kaputte Seite soll nicht alles stoppen
-                print(f"[MacPilot] error on page {key}: {exc!r}", file=sys.stderr)
+                print(f"[TuxPilot] error on page {key}: {exc!r}", file=sys.stderr)
         self._heat_check(d["cpu_temp"])
         return True
 
@@ -2588,10 +2588,10 @@ class MainWindow(Adw.ApplicationWindow):
         n.set_body(_("Your MacBook is getting very hot right now. A look at the process list shows who is to blame."))
         n.set_priority(Gio.NotificationPriority.HIGH)
         n.set_default_action("app.show-processes")
-        self.get_application().send_notification("macpilot-heat", n)
+        self.get_application().send_notification("tuxpilot-heat", n)
 
 
-class MacPilotApp(Adw.Application):
+class TuxPilotApp(Adw.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.DEFAULT_FLAGS
                          if hasattr(Gio.ApplicationFlags, "DEFAULT_FLAGS") else Gio.ApplicationFlags.FLAGS_NONE)
@@ -2616,7 +2616,7 @@ class MacPilotApp(Adw.Application):
         display = Gdk.Display.get_default()
         Gtk.StyleContext.add_provider_for_display(display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         theme = Gtk.IconTheme.get_for_display(display)
-        for d in (os.path.join(HERE, "icons"), os.path.join(GLib.get_user_data_dir(), "macpilot", "icons")):
+        for d in (os.path.join(HERE, "icons"), os.path.join(GLib.get_user_data_dir(), "tuxpilot", "icons")):
             if os.path.isdir(d):
                 theme.add_search_path(d)
 
@@ -2634,7 +2634,7 @@ class MacPilotApp(Adw.Application):
                   developer_name="Frankie & Claudia",
                   comments=_("Control center for your Intel MacBook under Linux: battery, thermals, fans, "
                              "brightness, power profiles, processes and system maintenance."),
-                  website="https://github.com/netlusche/MacPilot",
+                  website="https://github.com/netlusche/TuxPilot",
                   translator_credits=_("translator-credits"),
                   license_type=Gtk.License.MIT_X11)
         if hasattr(Adw, "AboutDialog"):
@@ -2705,7 +2705,7 @@ def main():
     if "--version" in sys.argv:
         print(f"{APP_NAME} {VERSION}")
         return 0
-    app = MacPilotApp()
+    app = TuxPilotApp()
     return app.run([a for a in sys.argv if not a.startswith("--diagnose")])
 
 
