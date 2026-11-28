@@ -158,11 +158,22 @@ def animate(sysdir):
                 if base > 0:
                     files.append((p, base))
 
+    counters = []
+    for root, _dirs, names in os.walk(os.path.join(sysdir, "class/net")):
+        for n in names:
+            if n in ("rx_bytes", "tx_bytes"):
+                counters.append(os.path.join(root, n))
+
     def tick():
         for p, base in files:
             spread = 0.06 if "temp" in p else 0.12
             with open(p, "w") as f:
                 f.write(str(max(1, int(base * (1 + random.uniform(-spread, spread))))))
+        for p in counters:  # Netzwerkzähler laufen weiter, damit Durchsatz entsteht
+            value = int(open(p).read().strip() or 0)
+            step = random.randint(40_000, 900_000) if p.endswith("rx_bytes") else random.randint(5_000, 120_000)
+            with open(p, "w") as f:
+                f.write(str(value + step))
         return True
     GLib.timeout_add(700, tick)
 

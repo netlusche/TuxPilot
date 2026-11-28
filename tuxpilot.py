@@ -1748,6 +1748,7 @@ class BatteryPage:
                        self.charge_g, self.charge_caption))
         hero.add(hb)
         page.add(hero)
+        self._build_charge_limit(page, win)
 
         g1 = Adw.PreferencesGroup(title=_("Condition"))
         self.r_status = info_row(_("Status"), icon="battery-level-80-symbolic")
@@ -1758,8 +1759,6 @@ class BatteryPage:
         for r in (self.r_status, self.r_ac, self.r_power, self.r_time, self.r_volt):
             g1.add(r)
         page.add(g1)
-
-        self._build_charge_limit(page, win)
 
         g2 = Adw.PreferencesGroup(title=_("Wear"),
                                   description=_("Health compares today’s full capacity with the design capacity. "
