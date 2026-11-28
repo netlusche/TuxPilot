@@ -1,0 +1,36 @@
+{
+  "description": "Lenovo ThinkPad X1 Carbon Gen 13 (Lunar Lake, Intel Core Ultra 7 258V, xe graphics). Readable fan via thinkpad_acpi, start and end charge thresholds, white keyboard light. Simulated from the kernel's documented sysfs layout.",
+  "dmi": {"sys_vendor": "LENOVO", "product_name": "21NS0010GE", "product_version": "ThinkPad X1 Carbon Gen 13", "board_vendor": "LENOVO", "board_name": "21NS0010GE"},
+  "cpu": {
+    "vendor": "GenuineIntel", "model": "Intel(R) Core(TM) Ultra 7 258V", "threads": 8,
+    "cpufreq": {"scaling_driver": "intel_pstate", "scaling_governor": "powersave", "energy_performance_preference": "balance_performance",
+                "energy_performance_available_preferences": "default performance balance_performance balance_power power",
+                "cpuinfo_min_freq": 400000, "cpuinfo_max_freq": 4800000, "cur_mhz": [3100, 2200, 2900, 1400, 2400, 1100, 1600, 900]},
+    "intel_pstate": {"status": "active", "no_turbo": 0}
+  },
+  "hwmon": [
+    {"name": "AC", "driver": "ac"},
+    {"name": "acpitz", "driver": "thermal", "temps": [{"c": 51.0}]},
+    {"name": "thinkpad", "driver": "thinkpad_hwmon", "temps": [{"c": 58.0}, {"c": 41.0}], "fans": [{"rpm": 2840, "max": 6500}]},
+    {"name": "BAT0", "driver": "battery"},
+    {"name": "nvme", "driver": "nvme", "bus": "pci", "temps": [{"label": "Composite", "c": 41.9}, {"label": "Sensor 1", "c": 41.9}]},
+    {"name": "coretemp", "driver": "coretemp", "temps": [{"label": "Package id 0", "c": 58.0}, {"label": "Core 0", "c": 57.0}, {"label": "Core 1", "c": 58.0},
+                                                         {"label": "Core 2", "c": 55.0}, {"label": "Core 3", "c": 56.0}, {"label": "Core 16", "c": 49.0},
+                                                         {"label": "Core 17", "c": 50.0}, {"label": "Core 18", "c": 49.0}, {"label": "Core 19", "c": 49.0}]},
+    {"name": "iwlwifi_1", "driver": "iwlwifi", "bus": "pci", "temps": [{"c": 42.0}]}
+  ],
+  "thermal_zones": [{"type": "acpitz", "c": 51.0}, {"type": "x86_pkg_temp", "c": 58.0}],
+  "power_supply": {
+    "AC": {"type": "Mains", "online": 1},
+    "BAT0": {"type": "Battery", "status": "Not charging", "present": 1, "capacity": 80, "technology": "Li-poly",
+             "manufacturer": "SMP", "model_name": "5B11M90096", "cycle_count": 87, "voltage_min_design": 15480000, "voltage_now": 16980000,
+             "energy_full_design": 57000000, "energy_full": 55320000, "energy_now": 44256000, "power_now": 0,
+             "charge_control_start_threshold": 75, "charge_control_end_threshold": 80}
+  },
+  "leds": {"tpacpi::kbd_backlight": {"brightness": 1, "max_brightness": 2}, "platform::mute": {"brightness": 0, "max_brightness": 1}},
+  "backlight": {"intel_backlight": {"type": "raw", "max_brightness": 400, "brightness": 260}},
+  "drm": {"card0": {"driver": "xe", "freq": {"act_freq": 1450, "cur_freq": 1450, "rpn_freq": 400, "rp0_freq": 1950, "min_freq": 400, "max_freq": 1950}}},
+  "net": {"wlan0": {"kind": "wifi", "driver": "iwlwifi", "mac": "3c:e9:f7:aa:bb:cc", "rx": 9876543210, "tx": 1234567890}},
+  "modules": ["thinkpad_acpi"],
+  "dbus": {"power_profiles": true, "active_profile": "balanced"}
+}

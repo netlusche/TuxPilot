@@ -1,0 +1,37 @@
+{
+  "description": "Hypothetical: the same TUXEDO N150CU after installing tuxedo-drivers-dkms. RGB keyboard with three zones via multi_intensity, /dev/tuxedo_io present, still no fan values in hwmon. Not verified on the real device yet.",
+  "dmi": {"sys_vendor": "TUXEDO", "product_name": "TUXEDO", "product_version": "Not Applicable", "board_vendor": "TUXEDO", "board_name": "N150CU"},
+  "cpu": {
+    "vendor": "GenuineIntel", "model": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz", "threads": 8,
+    "cpufreq": {"scaling_driver": "intel_pstate", "scaling_governor": "powersave", "energy_performance_preference": "balance_power",
+                "energy_performance_available_preferences": "default performance balance_performance balance_power power",
+                "cpuinfo_min_freq": 400000, "cpuinfo_max_freq": 4900000, "cur_mhz": [1200, 900, 1500, 800]},
+    "intel_pstate": {"status": "active", "no_turbo": 0}
+  },
+  "hwmon": [
+    {"name": "AC", "driver": "ac"},
+    {"name": "acpitz", "driver": "thermal", "temps": [{"c": 45.0}]},
+    {"name": "BAT0", "driver": "battery"},
+    {"name": "pch_cannonlake", "driver": "intel_pch_thermal", "bus": "pci", "temps": [{"c": 43.0}]},
+    {"name": "coretemp", "driver": "coretemp", "temps": [{"label": "Package id 0", "c": 48.0}, {"label": "Core 0", "c": 47.0},
+                                                         {"label": "Core 1", "c": 48.0}, {"label": "Core 2", "c": 46.0}, {"label": "Core 3", "c": 47.0}]},
+    {"name": "iwlwifi_1", "driver": "iwlwifi", "bus": "pci", "temps": [{"c": 38.0}]}
+  ],
+  "thermal_zones": [{"type": "acpitz", "c": 45.0}, {"type": "x86_pkg_temp", "c": 48.0}],
+  "power_supply": {
+    "AC": {"type": "Mains", "online": 0},
+    "BAT0": {"type": "Battery", "status": "Discharging", "present": 1, "capacity": 64, "technology": "Li-ion",
+             "manufacturer": "Notebook", "model_name": "BAT", "cycle_count": 0, "voltage_min_design": 11400000, "voltage_now": 11900000,
+             "charge_full_design": 3200000, "charge_full": 2780000, "charge_now": 1779000, "current_now": 820000}
+  },
+  "leds": {"rgb:kbd_backlight": {"brightness": 128, "max_brightness": 255, "multi_index": "red green blue", "multi_intensity": "0 150 255"},
+           "rgb:kbd_backlight_1": {"brightness": 128, "max_brightness": 255, "multi_index": "red green blue", "multi_intensity": "0 150 255"},
+           "rgb:kbd_backlight_2": {"brightness": 128, "max_brightness": 255, "multi_index": "red green blue", "multi_intensity": "0 150 255"},
+           "input4::capslock": {"brightness": 0, "max_brightness": 1}},
+  "backlight": {"intel_backlight": {"type": "raw", "max_brightness": 19393, "brightness": 9696}},
+  "drm": {"card1": {"driver": "i915", "freq": {"gt_act_freq_mhz": 0, "gt_cur_freq_mhz": 300, "gt_RPn_freq_mhz": 300, "gt_RP0_freq_mhz": 1150}}},
+  "net": {"wlan0": {"kind": "wifi", "driver": "iwlwifi", "mac": "a4:c3:f0:12:34:56", "rx": 123456789, "tx": 23456789}},
+  "modules": ["tuxedo_keyboard", "tuxedo_io", "clevo_acpi", "clevo_wmi"],
+  "dev": ["tuxedo_io"],
+  "dbus": {"power_profiles": true, "active_profile": "power-saver"}
+}
