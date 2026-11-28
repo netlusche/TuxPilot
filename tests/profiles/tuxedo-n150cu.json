@@ -1,0 +1,35 @@
+{
+  "description": "TUXEDO laptop on a Clevo N150CU board, Intel Core i7-10510U, Manjaro, kernel 6.6, without tuxedo-drivers. Structure taken from the real device (Frankie's Tuxedo), values are examples.",
+  "dmi": {"sys_vendor": "TUXEDO", "product_name": "TUXEDO", "product_version": "Not Applicable", "board_vendor": "TUXEDO", "board_name": "N150CU"},
+  "cpu": {
+    "vendor": "GenuineIntel", "model": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz", "threads": 8,
+    "cpufreq": {"scaling_driver": "intel_pstate", "scaling_governor": "powersave", "energy_performance_preference": "balance_performance",
+                "energy_performance_available_preferences": "default performance balance_performance balance_power power",
+                "cpuinfo_min_freq": 400000, "cpuinfo_max_freq": 4900000, "cur_mhz": [2310, 1900, 3400, 800, 1200, 2600, 900, 1500]},
+    "intel_pstate": {"status": "active", "no_turbo": 0}
+  },
+  "hwmon": [
+    {"name": "AC", "driver": "ac"},
+    {"name": "acpitz", "driver": "thermal", "temps": [{"c": 47.0}]},
+    {"name": "BAT0", "driver": "battery"},
+    {"name": "pch_cannonlake", "driver": "intel_pch_thermal", "bus": "pci", "temps": [{"c": 44.0}]},
+    {"name": "coretemp", "driver": "coretemp", "temps": [{"label": "Package id 0", "c": 52.0}, {"label": "Core 0", "c": 50.0},
+                                                         {"label": "Core 1", "c": 52.0}, {"label": "Core 2", "c": 49.0}, {"label": "Core 3", "c": 51.0}]},
+    {"name": "iwlwifi_1", "driver": "iwlwifi", "bus": "pci", "temps": [{"c": 39.0}]}
+  ],
+  "thermal_zones": [{"type": "acpitz", "c": 47.0}, {"type": "INT3400 Thermal", "c": 20.0}, {"type": "x86_pkg_temp", "c": 52.0}],
+  "power_supply": {
+    "AC": {"type": "Mains", "online": 1},
+    "BAT0": {"type": "Battery", "status": "Charging", "present": 1, "capacity": 78, "capacity_level": "Normal", "technology": "Li-ion",
+             "manufacturer": "Notebook", "model_name": "BAT", "cycle_count": 0, "voltage_min_design": 11400000, "voltage_now": 12350000,
+             "charge_full_design": 3200000, "charge_full": 2780000, "charge_now": 2168000, "current_now": 1450000}
+  },
+  "leds": {"input4::capslock": {"brightness": 0, "max_brightness": 1}, "input4::numlock": {"brightness": 0, "max_brightness": 1},
+           "input4::scrolllock": {"brightness": 0, "max_brightness": 1}, "phy0-led": {"brightness": 1, "max_brightness": 255}},
+  "backlight": {"intel_backlight": {"type": "raw", "max_brightness": 19393, "brightness": 13575}},
+  "drm": {"card1": {"driver": "i915", "freq": {"gt_act_freq_mhz": 300, "gt_cur_freq_mhz": 300, "gt_RPn_freq_mhz": 300, "gt_RP0_freq_mhz": 1150,
+                                                "gt_min_freq_mhz": 300, "gt_max_freq_mhz": 1150, "gt_boost_freq_mhz": 1150}}},
+  "net": {"wlan0": {"kind": "wifi", "driver": "iwlwifi", "mac": "a4:c3:f0:12:34:56", "rx": 3876543210, "tx": 412345678}},
+  "modules": [],
+  "dbus": {"power_profiles": false}
+}
