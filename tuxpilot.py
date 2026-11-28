@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# TuxPilot – control center for Intel MacBooks (up to 2015) running Linux
+# TuxPilot – control center for Linux laptops with Intel processors
+# Spin-off of MacPilot (https://github.com/netlusche/MacPilot)
 #
 # Native GTK4/libadwaita app, only packages from the official distribution repos.
 # Dependencies per distribution: see README.md or run ./install.sh
@@ -33,9 +34,15 @@ APP_NAME = "TuxPilot"
 VERSION = "1.0.0"
 
 SYS = os.environ.get("TUXPILOT_SYSFS", "/sys")
+# Mit einem nachgebauten /sys (Testprofil) liegen proc/, dev/ und etc/ daneben, sonst die echten Pfade.
+FAKE_ROOT = os.path.dirname(os.path.abspath(SYS)) if os.path.abspath(SYS) != "/sys" else None
+PROC_CPUINFO = os.path.join(FAKE_ROOT, "proc/cpuinfo") if FAKE_ROOT else "/proc/cpuinfo"
+DEV = os.path.join(FAKE_ROOT, "dev") if FAKE_ROOT else "/dev"
+ETC = os.path.join(FAKE_ROOT, "etc") if FAKE_ROOT else "/etc"
+CHARGE_CONF = os.path.join(ETC, "tuxpilot/charge-limit.conf")
+CHARGE_UNIT = os.path.join(ETC, "systemd/system/tuxpilot-charge-limit.service")
 TICK_SECONDS = 2
 HISTORY_LEN = 90  # 90 × 2 s = 3 Minuten Verlauf
-APPLE_CYCLE_LIMIT = 1000  # Apple-Richtwert für MacBooks ab 2010
 HERE = os.path.dirname(os.path.realpath(__file__))
 CONFIG_PATH = os.path.join(GLib.get_user_config_dir(), "tuxpilot", "config.json")
 
@@ -85,63 +92,6 @@ def setup_language(preference):
 
 def rpm_unit():
     return _("RPM")
-
-# Intel-MacBooks bis 2015 (Modellkennung → Apple-Bezeichnung)
-MODEL_NAMES = {
-    "MacBookPro5,1": "MacBook Pro (15\", Late 2008)",
-    "MacBookPro5,2": "MacBook Pro (17\", Early/Mid 2009)",
-    "MacBookPro5,3": "MacBook Pro (15\", Mid 2009)",
-    "MacBookPro5,4": "MacBook Pro (15\", 2.53 GHz, Mid 2009)",
-    "MacBookPro5,5": "MacBook Pro (13\", Mid 2009)",
-    "MacBookPro6,1": "MacBook Pro (17\", Mid 2010)",
-    "MacBookPro6,2": "MacBook Pro (15\", Mid 2010)",
-    "MacBookPro7,1": "MacBook Pro (13\", Mid 2010)",
-    "MacBookPro8,1": "MacBook Pro (13\", 2011)",
-    "MacBookPro8,2": "MacBook Pro (15\", 2011)",
-    "MacBookPro8,3": "MacBook Pro (17\", 2011)",
-    "MacBookPro9,1": "MacBook Pro (15\", Mid 2012)",
-    "MacBookPro9,2": "MacBook Pro (13\", Mid 2012)",
-    "MacBookPro10,1": "MacBook Pro (Retina, 15\", Mid 2012/Early 2013)",
-    "MacBookPro10,2": "MacBook Pro (Retina, 13\", Late 2012/Early 2013)",
-    "MacBookPro11,1": "MacBook Pro (Retina, 13\", 2013/2014)",
-    "MacBookPro11,2": "MacBook Pro (Retina, 15\", 2013/2014)",
-    "MacBookPro11,3": "MacBook Pro (Retina, 15\", 2013/2014, dGPU)",
-    "MacBookPro11,4": "MacBook Pro (Retina, 15\", Mid 2015)",
-    "MacBookPro11,5": "MacBook Pro (Retina, 15\", Mid 2015, dGPU)",
-    "MacBookPro12,1": "MacBook Pro (Retina, 13\", Early 2015)",
-    "MacBookAir3,1": "MacBook Air (11\", Late 2010)",
-    "MacBookAir3,2": "MacBook Air (13\", Late 2010)",
-    "MacBookAir4,1": "MacBook Air (11\", Mid 2011)",
-    "MacBookAir4,2": "MacBook Air (13\", Mid 2011)",
-    "MacBookAir5,1": "MacBook Air (11\", Mid 2012)",
-    "MacBookAir5,2": "MacBook Air (13\", Mid 2012)",
-    "MacBookAir6,1": "MacBook Air (11\", 2013/2014)",
-    "MacBookAir6,2": "MacBook Air (13\", 2013/2014)",
-    "MacBookAir7,1": "MacBook Air (11\", Early 2015)",
-    "MacBookAir7,2": "MacBook Air (13\", 2015/2017)",
-    "MacBook7,1": "MacBook (13\", Mid 2010)",
-    "MacBook8,1": "MacBook (Retina, 12\", Early 2015)",
-}
-
-# Bekannte SMC-Schlüssel (applesmc). Bedeutungen sind Näherungen aus der Community.
-SMC_LABELS = {
-    "TA0P": N_("Ambient air"), "Ta0P": N_("Ambient air"), "TA0V": N_("Ambient air"),
-    "TB0T": N_("Battery"), "TB1T": N_("Battery, sensor 1"), "TB2T": N_("Battery, sensor 2"),
-    "TB3T": N_("Battery, sensor 3"),
-    "TC0P": N_("CPU proximity"), "TC0E": N_("CPU (virtual)"), "TC0F": N_("CPU (filtered)"),
-    "TC0D": N_("CPU die"), "TC0H": N_("CPU heatsink"),
-    "TC1C": N_("CPU core 1"), "TC2C": N_("CPU core 2"), "TC3C": N_("CPU core 3"), "TC4C": N_("CPU core 4"),
-    "TCGC": N_("Intel graphics (PECI)"), "TCSA": N_("System agent (PECI)"), "TCXC": N_("CPU (PECI)"),
-    "TG0P": N_("GPU proximity"), "TG0D": N_("GPU die"), "TG0H": N_("GPU heatsink"), "TG1D": N_("GPU die 2"),
-    "TH0A": N_("SSD, sensor A"), "TH0B": N_("SSD, sensor B"), "TH0C": N_("SSD, sensor C"),
-    "TH0F": N_("SSD"), "TH0P": N_("SSD proximity"), "TH0V": N_("SSD"),
-    "TM0P": N_("Memory proximity"), "TM0S": N_("Memory"),
-    "TPCD": N_("Platform controller (PCH)"), "TP0P": N_("PCH proximity"),
-    "Ts0P": N_("Palm rest"), "Ts1P": N_("Palm rest 2"),
-    "Ts0S": N_("Case bottom"), "Ts1S": N_("Case bottom 2"),
-    "TW0P": N_("Wi-Fi module"), "Tm0P": N_("Logic board"), "TI0P": N_("Thunderbolt"), "TI1P": N_("Thunderbolt 2"),
-    "Th1H": N_("Heat pipe 1"), "Th2H": N_("Heat pipe 2"), "TL0P": N_("Display"), "TL1P": N_("Display 2"),
-}
 
 STATUS_NAMES = {
     "Charging": N_("Charging"),
@@ -270,7 +220,7 @@ class Battery:
         raw = s["status_raw"]
         s["status"] = _(STATUS_NAMES[raw]) if raw in STATUS_NAMES else raw
         s["capacity"] = self._val("capacity")
-        s["cycles"] = self._val("cycle_count")
+        s["cycles"] = self._val("cycle_count") or None  # viele Akkus melden 0 statt eines echten Werts
         s["manufacturer"] = read(os.path.join(self.path, "manufacturer"), "")
         s["model"] = read(os.path.join(self.path, "model_name"), "")
         s["technology"] = read(os.path.join(self.path, "technology"), "")
@@ -307,8 +257,22 @@ class Battery:
 
 
 class Hwmon:
+    # Namen bekannter hwmon-Chips auf Intel-Laptops
+    CHIP_NAMES = {
+        "nvme": N_("NVMe SSD"), "acpitz": N_("ACPI zone"), "x86_pkg_temp": N_("CPU package (thermal zone)"),
+        "i915": N_("Intel graphics"), "xe": N_("Intel graphics"), "thinkpad": N_("ThinkPad embedded controller"),
+        "dell_smm": N_("Dell embedded controller"), "uniwill": N_("Embedded controller"),
+        "spd5118": N_("Memory module"), "jc42": N_("Memory module"), "iwlwifi": N_("Wi-Fi"),
+        "BAT0": N_("Battery"), "BAT1": N_("Battery 2"),
+    }
+
     @staticmethod
-    def scan():
+    def _driver(root):
+        link = os.path.join(root, "device/driver")
+        return os.path.basename(os.path.realpath(link)) if os.path.exists(link) else ""
+
+    @classmethod
+    def scan(cls):
         temps, fans = [], []
         base = os.path.join(SYS, "class/hwmon")
         try:
@@ -338,31 +302,74 @@ class Hwmon:
                     key = f"{h}/{kind}{idx}"
                     if kind == "temp":
                         c = raw / 1000
-                        if c <= 1 or c > 127:  # nicht bestückte SMC-Sensoren
+                        if c <= 1 or c > 127:  # nicht bestückte oder ungültige Sensoren
                             continue
-                        temps.append({"key": key, "chip": chip, "label": label.strip(), "c": c})
+                        temps.append({"key": key, "chip": chip, "label": label.strip(), "c": c, "idx": int(idx)})
                     else:
                         fans.append({
                             "key": key, "chip": chip, "label": label.strip(), "rpm": raw,
                             "min": read_int(os.path.join(d, f"fan{idx}_min")),
                             "max": read_int(os.path.join(d, f"fan{idx}_max")),
                         })
+        if not any(t["chip"] == "coretemp" for t in temps):
+            temps += cls.thermal_zones(("x86_pkg_temp",))
+        # Kern-IDs haben bei Hybrid-CPUs Lücken (Core 0, 8, 16 …), deshalb fortlaufend nummerieren
+        cores = [t for t in temps if t["chip"] == "coretemp" and re.match(r"Core \d+", t["label"])]
+        for n, t in enumerate(sorted(cores, key=lambda t: (t["key"].split("/")[0], int(t["label"].split()[1]))), 1):
+            t["core"] = n
+        # Mehrere Sensoren ohne Label am selben Chip (z. B. thinkpad) durchnummerieren
+        for t in temps:
+            t["multi"] = not t["label"] and sum(1 for o in temps if o["chip"] == t["chip"] and not o["label"]
+                                                and o["key"].split("/")[0] == t["key"].split("/")[0]) > 1
         return temps, fans
 
     @staticmethod
-    def pretty_temp(t):
+    def thermal_zones(types=None):
+        """Thermal Zones aus /sys/class/thermal (z. B. x86_pkg_temp, das kein hwmon anlegt)."""
+        out = []
+        base = os.path.join(SYS, "class/thermal")
+        try:
+            names = sorted(n for n in os.listdir(base) if n.startswith("thermal_zone"))
+        except OSError:
+            return out
+        for n in names:
+            kind = read(os.path.join(base, n, "type"), "") or ""
+            raw = read_int(os.path.join(base, n, "temp"))
+            if raw is None or (types and kind not in types):
+                continue
+            c = raw / 1000
+            if 1 < c <= 127:
+                out.append({"key": f"thermal/{n}", "chip": kind, "label": "", "c": c})
+        return out
+
+    @classmethod
+    def hwmon_chips(cls):
+        """[(hwmonN, Chipname, Treiber)] für --diagnose."""
+        base = os.path.join(SYS, "class/hwmon")
+        try:
+            entries = sorted(os.listdir(base), key=lambda n: int(re.sub(r"\D", "", n) or 0))
+        except OSError:
+            return []
+        return [(h, read(os.path.join(base, h, "name"), h), cls._driver(os.path.join(base, h))) for h in entries]
+
+    @classmethod
+    def pretty_temp(cls, t):
         chip, label = t["chip"], t["label"]
-        if chip == "applesmc":
-            return (_(SMC_LABELS[label]) if label in SMC_LABELS else _("SMC sensor")), label
         if chip == "coretemp":
             if label.startswith("Package"):
                 return _("CPU package"), "coretemp"
-            m = re.match(r"Core (\d+)", label)
-            return (_("CPU core {n}").format(n=int(m.group(1)) + 1) if m else label or "CPU"), "coretemp"
-        names = {"nvme": N_("NVMe SSD"), "acpitz": N_("ACPI zone"), "amdgpu": N_("AMD graphics"),
-                 "radeon": N_("AMD graphics"), "pch_wildcat_point": N_("Platform controller"),
-                 "iwlwifi_1": N_("Wi-Fi"), "BAT0": N_("Battery")}
-        name = _(names[chip]) if chip in names else chip
+            if t.get("core"):
+                return _("CPU core {n}").format(n=t["core"]), "coretemp"
+            return label or "CPU", "coretemp"
+        base = re.sub(r"_\d+$", "", chip)  # iwlwifi_1 → iwlwifi
+        if chip.startswith("pch_"):
+            name = _("Platform controller (PCH)")
+        elif chip in cls.CHIP_NAMES or base in cls.CHIP_NAMES:
+            name = _(cls.CHIP_NAMES.get(chip) or cls.CHIP_NAMES[base])
+        else:
+            name = chip
+        if not label and t.get("multi"):
+            name += f" {t['idx']}"
         return (f"{name}{' · ' + label if label else ''}"), chip
 
     @staticmethod
@@ -372,6 +379,10 @@ class Hwmon:
             return _("Left fan")
         if "right" in label:
             return _("Right fan")
+        if "gpu" in label:
+            return _("Graphics fan")
+        if "cpu" in label or "processor" in label:
+            return _("Processor fan")
         return _("Fan") if count == 1 else _("Fan {n}").format(n=index + 1)
 
     @staticmethod
@@ -382,10 +393,10 @@ class Hwmon:
                 return t["c"]
         if core:
             return max(t["c"] for t in core)
-        for key in ("TC0P", "TC0E", "TC0F", "TCXC"):
-            for t in temps:
-                if t["chip"] == "applesmc" and t["label"] == key:
-                    return t["c"]
+        for chip in ("x86_pkg_temp", "thinkpad", "acpitz"):
+            vals = [t["c"] for t in temps if t["chip"] == chip]
+            if vals:
+                return max(vals)
         return max((t["c"] for t in temps), default=None)
 
 
@@ -697,15 +708,258 @@ def system_info():
     for ln in (read("/etc/os-release", "") or "").splitlines():
         k, _sep, v = ln.partition("=")
         osr[k] = v.strip('"')
-    product = read(os.path.join(SYS, "class/dmi/id/product_name"), "") or ""
     up = read("/proc/uptime", "0").split()[0]
+    dev = device_info()
     return {
         "distro": osr.get("PRETTY_NAME", "Linux"),
         "kernel": os.uname().release,
-        "product": product,
-        "model": MODEL_NAMES.get(product, product or _("Unknown device")),
+        "model": dev["name"],
+        "vendor": dev["vendor"],
         "uptime": float(up),
     }
+
+
+# --------------------------------------------------------------------------- Intel-Laptop-Hardware
+
+DMI_JUNK = {"", "not applicable", "to be filled by o.e.m.", "system product name", "system version",
+            "default string", "none", "not specified", "o.e.m.", "oem", "invalid", "0", "123456789"}
+VENDOR_NAMES = {"LENOVO": "Lenovo", "Dell Inc.": "Dell", "HP": "HP", "Hewlett-Packard": "HP",
+                "ASUSTeK COMPUTER INC.": "ASUS", "Micro-Star International Co., Ltd.": "MSI",
+                "FUJITSU": "Fujitsu", "FUJITSU CLIENT COMPUTING LIMITED": "Fujitsu", "SAMSUNG ELECTRONICS CO., LTD.": "Samsung",
+                "Acer": "Acer", "TUXEDO": "TUXEDO", "Notebook": "Clevo", "SchenkerTechnologiesGmbH": "Schenker",
+                "Framework": "Framework", "System76": "System76", "Purism": "Purism"}
+
+
+def dmi(field):
+    value = (read(os.path.join(SYS, "class/dmi/id", field), "") or "").strip()
+    return "" if value.lower() in DMI_JUNK else value
+
+
+def device_info():
+    """Hersteller und lesbarer Gerätename aus /sys/class/dmi/id."""
+    raw = {k: dmi(k) for k in ("sys_vendor", "product_name", "product_version", "board_vendor", "board_name")}
+    vendor_raw = raw["sys_vendor"] or raw["board_vendor"]
+    vendor = VENDOR_NAMES.get(vendor_raw, re.sub(r",?\s+(Inc\.?|Corporation|Co\., Ltd\.|GmbH|Ltd\.?)$", "",
+                                                vendor_raw))
+    product = raw["product_name"]
+    if vendor == "Lenovo" and raw["product_version"]:
+        product = raw["product_version"]  # bei Lenovo steht in product_name nur die Maschinentyp-Nummer
+    if not product or product.lower() == vendor_raw.lower() or product.lower() == vendor.lower():
+        product = raw["board_name"]  # z. B. TUXEDO-Geräte mit Clevo-Board: product_name = „TUXEDO“
+    if product and vendor and not product.lower().startswith(vendor.lower()):
+        name = f"{vendor} {product}"
+    else:
+        name = product or vendor
+    return {"name": name or _("Unknown device"), "vendor": vendor, "raw": raw}
+
+
+def cpu_info():
+    """CPU-Modell und Hersteller aus /proc/cpuinfo."""
+    vendor = model = None
+    threads = 0
+    for ln in (read(PROC_CPUINFO, "") or "").splitlines():
+        k, _sep, v = ln.partition(":")
+        k, v = k.strip(), v.strip()
+        if k == "processor":
+            threads += 1
+        elif k == "vendor_id" and vendor is None:
+            vendor = v
+        elif k == "model name" and model is None:
+            model = v
+    pretty = model
+    if pretty:
+        pretty = re.sub(r"\((R|TM|tm|r)\)", "", pretty)
+        pretty = re.sub(r"\s+(CPU\s+)?@\s+[\d.]+\s*GHz$", "", pretty)
+        pretty = re.sub(r"\s+(CPU|Processor)$", "", pretty)
+        pretty = re.sub(r"\s{2,}", " ", pretty).replace("11th Gen ", "").strip()
+    return {"vendor": vendor, "model": model, "pretty": pretty or model, "threads": threads or (os.cpu_count() or 0),
+            "intel": vendor == "GenuineIntel"}
+
+
+EPP_NAMES = {"default": N_("Firmware default"), "performance": N_("Performance"),
+             "balance_performance": N_("Balanced, leaning to performance"),
+             "balance_power": N_("Balanced, leaning to power saving"), "power": N_("Power saving")}
+
+
+def cpufreq_info():
+    """Treiber, Governor, EPP und Frequenzbereich aus cpufreq (nur lesen)."""
+    base = os.path.join(SYS, "devices/system/cpu")
+    pol = os.path.join(base, "cpu0/cpufreq")
+    lo, hi = read_int(os.path.join(pol, "cpuinfo_min_freq")), read_int(os.path.join(pol, "cpuinfo_max_freq"))
+    no_turbo = read_int(os.path.join(base, "intel_pstate/no_turbo"))
+    return {
+        "driver": read(os.path.join(pol, "scaling_driver")),
+        "governor": read(os.path.join(pol, "scaling_governor")),
+        "epp": read(os.path.join(pol, "energy_performance_preference")),
+        "epp_choices": (read(os.path.join(pol, "energy_performance_available_preferences"), "") or "").split(),
+        "pstate": read(os.path.join(base, "intel_pstate/status")),
+        "turbo": None if no_turbo is None else no_turbo == 0,
+        "min_ghz": lo / 1e6 if lo else None, "max_ghz": hi / 1e6 if hi else None,
+    }
+
+
+class IntelGpu:
+    """Integrierte Intel-Grafik (i915 oder xe): Frequenzen, sofern ohne root lesbar."""
+    # (Ist, angefordert, min, max) relativ zu /sys/class/drm/cardN bzw. …/device/tile0/gt0/freq0
+    I915 = ("gt_act_freq_mhz", "gt_cur_freq_mhz", "gt_RPn_freq_mhz", "gt_RP0_freq_mhz")
+    XE = ("act_freq", "cur_freq", "rpn_freq", "rp0_freq")
+
+    def __init__(self, card, driver, freq_dir, files):
+        self.card, self.driver, self.freq_dir, self.files = card, driver, freq_dir, files
+
+    @classmethod
+    def find(cls):
+        base = os.path.join(SYS, "class/drm")
+        try:
+            cards = sorted(n for n in os.listdir(base) if re.fullmatch(r"card\d+", n))
+        except OSError:
+            return None
+        for n in cards:
+            dev = os.path.join(base, n, "device")
+            if (read(os.path.join(dev, "vendor"), "") or "").lower() not in ("0x8086", ""):
+                continue
+            driver = os.path.basename(os.path.realpath(os.path.join(dev, "driver"))) \
+                if os.path.exists(os.path.join(dev, "driver")) else ""
+            if driver == "i915":
+                d, files = os.path.join(base, n), cls.I915
+            elif driver == "xe":
+                d, files = os.path.join(dev, "tile0/gt0/freq0"), cls.XE
+            else:
+                continue
+            if read_int(os.path.join(d, files[0])) is not None or read_int(os.path.join(d, files[1])) is not None:
+                return cls(n, driver, d, files)
+        return None
+
+    def snapshot(self):
+        act, cur, lo, hi = (read_int(os.path.join(self.freq_dir, f)) for f in self.files)
+        return {"driver": self.driver, "card": self.card, "act": act, "cur": cur, "min": lo, "max": hi}
+
+
+class ChargeControl:
+    """Ladelimit über die Standard-Attribute der power_supply-Klasse. Schreiben nur über pkexec."""
+    TYPE_NAMES = {"Standard": N_("Standard"), "Fast": N_("Fast"), "Trickle": N_("Trickle"),
+                  "Adaptive": N_("Adaptive"), "Custom": N_("Custom thresholds"), "Long_Life": N_("Long life"),
+                  "Bypass": N_("Bypass")}
+
+    def __init__(self, battery_path):
+        self.path = battery_path
+        self.bat = os.path.basename(battery_path) if battery_path else ""
+        p = (lambda name: os.path.join(battery_path, name)) if battery_path else (lambda name: "")
+        self.end_path = p("charge_control_end_threshold")
+        self.start_path = p("charge_control_start_threshold")
+        self.types_path = p("charge_types")
+        self.has_end = bool(battery_path) and os.path.exists(self.end_path)
+        self.has_start = bool(battery_path) and os.path.exists(self.start_path)
+        self.has_types = bool(battery_path) and os.path.exists(self.types_path)
+
+    @property
+    def available(self):
+        return self.has_end or self.has_types
+
+    def snapshot(self):
+        s = {"end": read_int(self.end_path) if self.has_end else None,
+             "start": read_int(self.start_path) if self.has_start else None, "types": [], "type": None}
+        if self.has_types:
+            for tok in (read(self.types_path, "") or "").split():
+                name = tok.strip("[]")
+                s["types"].append(name)
+                if tok.startswith("["):
+                    s["type"] = name
+        return s
+
+    @staticmethod
+    def persistent():
+        return os.path.exists(CHARGE_UNIT)
+
+    @staticmethod
+    def manager():
+        """Dienst, der Ladeschwellen selbst verwaltet und TuxPilot überschreiben würde."""
+        for name, label in (("tlp", "TLP"), ("tccd", "TUXEDO Control Center")):
+            if service_active(name):
+                return label
+        return None
+
+    def apply_argv(self, end=None, start=None, ctype=None, current=None):
+        """argv für einen einzigen pkexec-Aufruf, der die Werte schreibt (und ggf. für den Neustart sichert)."""
+        current = current or self.snapshot()
+        writes = []
+        if ctype is not None and self.has_types:
+            writes.append((self.types_path, ctype))
+        pair = []
+        if start is not None and self.has_start:
+            pair.append((self.start_path, str(int(start))))
+        if end is not None and self.has_end:
+            pair.append((self.end_path, str(int(end))))
+        # Reihenfolge so wählen, dass start < end auch zwischendurch gilt
+        if len(pair) == 2 and current.get("end") is not None and int(start) >= current["end"]:
+            pair.reverse()
+        writes += pair
+        conf, text = "", ""
+        if self.persistent():
+            conf = CHARGE_CONF
+            text = "".join(f"{self.bat} {os.path.basename(path)} {value}\n" for path, value in writes)
+        script = ('set -e\nconf="$1"; text="$2"; shift 2\n'
+                  'while [ "$#" -gt 1 ]; do printf "%s" "$2" > "$1"; shift 2; done\n'
+                  'if [ -n "$conf" ]; then mkdir -p "${conf%/*}"; printf "%s" "$text" > "$conf.new"; '
+                  'mv "$conf.new" "$conf"; fi\n')
+        args = [conf, text] + [a for w in writes for a in w]
+        # Bei einem nachgebauten /sys (Testprofil) ohne pkexec schreiben
+        prefix = [] if FAKE_ROOT else ["pkexec"]
+        return prefix + ["/bin/sh", "-c", script, "tuxpilot-charge-limit"] + args
+
+
+class KeyboardLight:
+    """Alle Tastatur-LEDs (*kbd_backlight) inklusive RGB über multi_intensity."""
+
+    def __init__(self, paths):
+        self.paths = paths
+        rgb = [p for p in paths if os.path.exists(os.path.join(p, "multi_intensity"))]
+        self.rgb_paths = rgb
+        main = sorted(rgb or paths, key=lambda p: (len(os.path.basename(p)), p))[0]
+        self.backlight = Backlight("leds", main)
+
+    @classmethod
+    def find(cls):
+        base = os.path.join(SYS, "class/leds")
+        try:
+            names = sorted(os.listdir(base))
+        except OSError:
+            return None
+        paths = [os.path.join(base, n) for n in names if "kbd_backlight" in n]
+        return cls(paths) if paths else None
+
+    @property
+    def rgb(self):
+        return bool(self.rgb_paths)
+
+    def channels(self):
+        idx = (read(os.path.join(self.rgb_paths[0], "multi_index"), "") or "").split() if self.rgb_paths else []
+        return idx or ["red", "green", "blue"]
+
+    def color(self):
+        if not self.rgb_paths:
+            return None
+        vals = (read(os.path.join(self.rgb_paths[0], "multi_intensity"), "") or "").split()
+        chans = self.channels()
+        try:
+            m = {c: int(v) for c, v in zip(chans, vals)}
+        except ValueError:
+            return None
+        return tuple(m.get(c, 0) for c in ("red", "green", "blue"))
+
+    def color_argv(self, r, g, b):
+        rgb = {"red": r, "green": g, "blue": b}
+        value = " ".join(str(int(rgb.get(c, 0))) for c in self.channels())
+        script = 'v="$1"; shift; for f in "$@"; do printf "%s" "$v" > "$f/multi_intensity"; done'
+        prefix = [] if FAKE_ROOT else ["pkexec"]
+        return prefix + ["/bin/sh", "-c", script, "tuxpilot-keyboard-color", value] + self.rgb_paths
+
+
+def tuxedo_status():
+    """TUXEDO-Treiber: geladene Module und ob es /dev/tuxedo_io gibt (Lüfterwerte nur per ioctl)."""
+    mods = [m for m in ("tuxedo_keyboard", "tuxedo_io", "clevo_acpi", "clevo_wmi", "uniwill_wmi",
+                        "tuxedo_nb04_sensors", "uniwill_laptop") if os.path.isdir(os.path.join(SYS, "module", m))]
+    return {"modules": mods, "io": os.path.exists(os.path.join(DEV, "tuxedo_io"))}
 
 
 # --------------------------------------------------------------------------- Farben & Zeichnen
@@ -1108,12 +1362,6 @@ def service_active(name):
     return (out or "").strip() == "active"
 
 
-def is_apple_hardware():
-    product = read(os.path.join(SYS, "class/dmi/id/product_name"), "") or ""
-    vendor = read(os.path.join(SYS, "class/dmi/id/sys_vendor"), "") or ""
-    return "Mac" in product or "Apple" in vendor or os.path.isdir(os.path.join(SYS, "devices/platform/applesmc.768"))
-
-
 
 # --------------------------------------------------------------------------- Speicher & Netzwerk (Daten)
 
@@ -1342,9 +1590,10 @@ class OverviewPage:
         head.append(self.sub_label)
         self.quick_label = Gtk.Label(css_classes=["caption", "dim-label", "numeric"], xalign=0, wrap=True)
         head.append(self.quick_label)
-        if not is_apple_hardware():
-            head.append(Gtk.Label(label=_("TuxPilot is built for Intel MacBooks up to 2015, "
-                                          "some areas stay empty on this device."),
+        self.cpu_info = cpu_info()
+        if self.cpu_info["vendor"] and not self.cpu_info["intel"]:
+            head.append(Gtk.Label(label=_("TuxPilot is built for laptops with Intel processors, "
+                                          "some areas may stay empty on this device."),
                                   css_classes=["caption", "dim-label"], xalign=0, wrap=True))
         outer.append(head)
 
@@ -1352,16 +1601,23 @@ class OverviewPage:
                            max_children_per_line=5, min_children_per_line=2,
                            column_spacing=12, row_spacing=12)
         self.gauges = {}
+        self.cards = {}
+        self.hidden_cards = {"fan", "gpu"}
+        flow.set_filter_func(lambda child: child.card_key not in self.hidden_cards)
+        self.flow = flow
         for key, title, unit in (("temp", _("CPU temperature"), "°C"), ("fan", _("Fans"), rpm_unit()),
+                                 ("gpu", _("Graphics"), "MHz"),
                                  ("cpu", _("CPU load"), "%"), ("mem", _("Memory"), "%"),
                                  ("bat", _("Battery"), "%")):
             g = Gauge(unit)
             t = Gtk.Label(label=title, css_classes=["card-title"])
-            s = Gtk.Label(label="", css_classes=["caption", "dim-label"], ellipsize=3, max_width_chars=22)
+            s = Gtk.Label(label="", css_classes=["caption", "dim-label"], ellipsize=3, max_width_chars=18)
             box = card(t, g, s)
             child = Gtk.FlowBoxChild(child=box, focusable=False)
+            child.card_key = key
             flow.append(child)
             self.gauges[key] = (g, s)
+            self.cards[key] = child
         outer.append(flow)
 
         graphs = Gtk.Box(spacing=12, homogeneous=True)
@@ -1400,6 +1656,8 @@ class OverviewPage:
             quick.append(_("{free} free on the system drive").format(free=human_bytes(st.f_bavail * st.f_frsize)))
         except OSError:
             pass
+        if self.cpu_info["pretty"]:
+            quick.insert(0, self.cpu_info["pretty"])
         net = d.get("net") or {}
         if net.get("rx") is not None:
             quick.append(_("Network ↓ {down}  ↑ {up}").format(down=human_rate(net["rx"]), up=human_rate(net["tx"])))
@@ -1416,6 +1674,20 @@ class OverviewPage:
 
         g, s = self.gauges["fan"]
         fans = d["fans"]
+        gpu = d.get("gpu")
+        # Ohne Lüftersensor zeigt die Kachel die Intel-Grafik (Hinweis zu den Lüftern steht bei Thermik)
+        hidden = {"gpu"} if (fans or gpu is None) else {"fan"}
+        if hidden != self.hidden_cards:
+            self.hidden_cards = hidden
+            self.flow.invalidate_filter()
+        if gpu is not None:
+            gg, gs = self.gauges["gpu"]
+            mhz = gpu["act"] if gpu["act"] is not None else gpu["cur"]
+            lo, hi = gpu["min"] or 0, gpu["max"] or 0
+            frac = (mhz - lo) / (hi - lo) if (mhz is not None and hi > lo) else None
+            gg.update(frac if mhz else 0, "–" if mhz is None else num(mhz, 0), "accent")
+            gs.set_label(_("idle") if mhz == 0 else
+                         _("up to {max} MHz").format(max=num(hi, 0)) if hi else _("Intel graphics"))
         if fans:
             rpm = sum(f["rpm"] for f in fans) / len(fans)
             lo = min((f["min"] or 0) for f in fans)
@@ -1462,6 +1734,7 @@ class OverviewPage:
 
 class BatteryPage:
     def __init__(self, win):
+        self.win = win
         page = Adw.PreferencesPage()
         hero = Adw.PreferencesGroup()
         hb = Gtk.Box(spacing=12, homogeneous=True)
@@ -1486,10 +1759,11 @@ class BatteryPage:
             g1.add(r)
         page.add(g1)
 
+        self._build_charge_limit(page, win)
+
         g2 = Adw.PreferencesGroup(title=_("Wear"),
-                                  description=_("For MacBooks from 2010 on, Apple names {limit} charge cycles as a "
-                                                "guideline. Below about 80 % health a battery replacement is "
-                                                "worth it.").format(limit=APPLE_CYCLE_LIMIT))
+                                  description=_("Health compares today’s full capacity with the design capacity. "
+                                                "Below about 80 %, a battery replacement is worth considering."))
         self.r_cycles = info_row(_("Charge cycles"))
         self.r_now = info_row(_("Current charge"))
         self.r_full = info_row(_("Full capacity today"))
@@ -1542,7 +1816,7 @@ class BatteryPage:
         self.r_volt.value.set_label(f"{num(b['voltage'], 2)} V" if b.get("voltage") else "–")
         cyc = b.get("cycles")
         if cyc:
-            self.r_cycles.value.set_label(_("{count} of {limit}").format(count=cyc, limit=APPLE_CYCLE_LIMIT))
+            self.r_cycles.value.set_label(num(cyc, 0))
         else:
             self.r_cycles.value.set_label(_("not reported by the battery"))
         for row, key in ((self.r_now, "now_wh"), (self.r_full, "full_wh"), (self.r_design, "design_wh")):
@@ -1551,6 +1825,126 @@ class BatteryPage:
         self.r_maker.value.set_label(b.get("manufacturer") or "–")
         self.r_model.value.set_label(b.get("model") or "–")
         self.r_tech.value.set_label(b.get("technology") or "–")
+        self._sync_charge_limit()
+
+    # ------------------------------------------------------------------ Ladelimit
+
+    def _build_charge_limit(self, page, win):
+        self.cc = ChargeControl(win.battery.path)
+        self._cc_dirty = False
+        self._cc_updating = False
+        if not self.cc.available:
+            self.cc_group = None
+            return
+        self.cc_manager = ChargeControl.manager()
+        g = Adw.PreferencesGroup(title=_("Charge limit"))
+        self.cc_group = g
+        self.cc_type = None
+        if self.cc.has_types:
+            self.cc_type_ids = self.cc.snapshot()["types"]
+            names = Gtk.StringList()
+            for t in self.cc_type_ids:
+                names.append(_(ChargeControl.TYPE_NAMES[t]) if t in ChargeControl.TYPE_NAMES else t.replace("_", " "))
+            self.cc_type = Adw.ComboRow(title=_("Charging mode"), model=names)
+            self.cc_type.add_prefix(Gtk.Image(icon_name="tuxpilot-battery-symbolic"))
+            self.cc_type.connect("notify::selected", self._cc_changed)
+            g.add(self.cc_type)
+        self.cc_end = self.cc_start = None
+        if self.cc.has_end:
+            self.cc_end = Adw.SpinRow.new_with_range(20, 100, 1)
+            self.cc_end.set_title(_("Stop charging at"))
+            self.cc_end.set_subtitle(_("Percent of full capacity"))
+            self.cc_end.connect("notify::value", self._cc_changed)
+            g.add(self.cc_end)
+        if self.cc.has_start:
+            self.cc_start = Adw.SpinRow.new_with_range(0, 99, 1)
+            self.cc_start.set_title(_("Start charging below"))
+            self.cc_start.set_subtitle(_("Percent of full capacity"))
+            self.cc_start.connect("notify::value", self._cc_changed)
+            g.add(self.cc_start)
+        self.cc_apply = Gtk.Button(valign=Gtk.Align.CENTER, css_classes=["pill-small", "suggested-action"],
+                                   sensitive=False)
+        content = Gtk.Box(spacing=6)
+        content.append(Gtk.Image(icon_name="tuxpilot-shield-symbolic"))
+        content.append(Gtk.Label(label=_("Apply")))
+        self.cc_apply.set_child(content)
+        self.cc_apply.connect("clicked", self._cc_apply)
+        g.set_header_suffix(self.cc_apply)
+        if self.cc_manager:
+            g.set_description(_("{service} manages the charge thresholds, TuxPilot only shows them here.").format(
+                service=self.cc_manager))
+            for w in (self.cc_type, self.cc_end, self.cc_start, self.cc_apply):
+                if w is not None:
+                    w.set_sensitive(False)
+        elif ChargeControl.persistent():
+            g.set_description(_("Asks for your password via polkit. The limit is restored after every restart."))
+        else:
+            g.set_description(_("Asks for your password via polkit. Many laptops forget the limit on restart, "
+                                "run ./install.sh --charge-service once to keep it."))
+        page.add(g)
+
+    def _sync_charge_limit(self):
+        if self.cc_group is None or self._cc_dirty:
+            return
+        snap = self.cc.snapshot()
+        self._cc_updating = True
+        if self.cc_type is not None and snap["type"] in self.cc_type_ids:
+            self.cc_type.set_selected(self.cc_type_ids.index(snap["type"]))
+        if self.cc_end is not None and snap["end"] is not None:
+            self.cc_end.set_value(snap["end"])
+        if self.cc_start is not None and snap["start"] is not None:
+            self.cc_start.set_value(snap["start"])
+        self._cc_thresholds_sensitive()
+        self._cc_updating = False
+
+    def _cc_thresholds_sensitive(self):
+        # Bei charge_types gelten die Schwellen nur im Modus „Custom“ (sofern es den gibt)
+        if self.cc_type is None or "Custom" not in self.cc_type_ids or self.cc_manager:
+            return
+        custom = self.cc_type_ids[self.cc_type.get_selected()] == "Custom"
+        for w in (self.cc_end, self.cc_start):
+            if w is not None:
+                w.set_sensitive(custom)
+
+    def _cc_changed(self, *_a):
+        if self._cc_updating:
+            return
+        self._cc_dirty = True
+        self.cc_apply.set_sensitive(True)
+        self._cc_thresholds_sensitive()
+
+    def _cc_apply(self, _btn):
+        end = int(self.cc_end.get_value()) if self.cc_end is not None else None
+        start = int(self.cc_start.get_value()) if self.cc_start is not None else None
+        if end is not None and start is not None and start >= end:
+            self.win.toast(_("The start value must be below the stop value."))
+            return
+        ctype = self.cc_type_ids[self.cc_type.get_selected()] if self.cc_type is not None else None
+        argv = self.cc.apply_argv(end=end, start=start, ctype=ctype)
+        try:
+            proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_MERGE)
+        except GLib.Error as exc:
+            self.win.toast(_("Could not start: {error}").format(error=exc.message))
+            return
+        self.cc_apply.set_sensitive(False)
+
+        def done(p, res):
+            try:
+                _ok, out, _err = p.communicate_utf8_finish(res)
+            except GLib.Error as exc:
+                out = exc.message
+            code = p.get_exit_status()
+            self._cc_dirty = False
+            if code == 0:
+                self.win.toast(_("Charge limit set"))
+            elif code in (126, 127) and argv[0] == "pkexec":
+                self.win.toast(_("Cancelled or not authorized"))
+            else:
+                last = (out or "").strip().splitlines()[-1:] or [_("Exit code {code}").format(code=code)]
+                self.win.toast(_("The battery rejected the value: {error}").format(error=last[0]))
+            self._sync_charge_limit()
+
+        proc.communicate_utf8_async(None, None, done)
 
 
 class ThermalPage:
@@ -1559,8 +1953,22 @@ class ThermalPage:
         self.page = Adw.PreferencesPage()
         self.fan_group = Adw.PreferencesGroup(
             title=_("Fans"),
-            description=_("Display only. Fan control needs root, and the SMC takes care of it on its own."))
+            description=_("Display only. The embedded controller controls the fans on its own."))
         self.page.add(self.fan_group)
+
+        self.perf_group = Adw.PreferencesGroup(
+            title=_("Processor and graphics"),
+            description=_("Display only. The power profile and the firmware set these values."))
+        self.r_cpu = info_row(_("Processor"))
+        self.r_freq = info_row(_("Current frequency"), _("Average of all threads"))
+        self.r_driver = info_row(_("Frequency driver"))
+        self.r_epp = info_row(_("Energy performance preference (EPP)"))
+        self.r_turbo = info_row(_("Turbo Boost"))
+        self.r_gpu = info_row(_("Intel graphics"))
+        for r in (self.r_cpu, self.r_freq, self.r_driver, self.r_epp, self.r_turbo, self.r_gpu):
+            self.perf_group.add(r)
+        self.page.add(self.perf_group)
+        self._cpu = cpu_info()
         self.temp_group = Adw.PreferencesGroup(title=_("Temperatures"))
         self.page.add(self.temp_group)
 
@@ -1608,8 +2016,12 @@ class ThermalPage:
                 self.fan_group.add(row)
                 self.fan_rows[f["key"]] = (row, bar, lbl)
             if not fans:
-                row = Adw.ActionRow(title=_("No fan sensors found"),
-                                    subtitle=_("Is the applesmc kernel module loaded?"))
+                tux = tuxedo_status()
+                hint = (_("The TUXEDO drivers report fan speeds only through /dev/tuxedo_io, "
+                          "which TuxPilot doesn’t use.") if tux["io"] else
+                        _("This device doesn’t report fan speeds to the kernel. The fans keep working normally."))
+                row = Adw.ActionRow(title=_("No fan sensors found"), subtitle=hint)
+                row.add_prefix(Gtk.Image(icon_name="tuxpilot-fan-symbolic"))
                 self.fan_group.add(row)
                 self.fan_rows["_none"] = (row, None, None)
         for f in fans:
@@ -1621,8 +2033,10 @@ class ThermalPage:
                 row.set_subtitle(_("Range {min} to {max} {unit}").format(
                     min=num(f["min"], 0), max=num(f["max"], 0), unit=rpm_unit()))
 
-        temps = sorted(temps, key=lambda t: (t["chip"] != "coretemp", t["chip"] != "applesmc",
-                                             not t["label"].startswith("Package"), Hwmon.pretty_temp(t)[0]))
+        temps = sorted(temps, key=lambda t: (t["chip"] not in ("coretemp", "x86_pkg_temp"),
+                                             not t["label"].startswith("Package"),
+                                             t.get("core", 0),
+                                             Hwmon.pretty_temp(t)[0]))
         keys = [t["key"] for t in temps]
         if list(self.temp_rows) != keys:
             for row, _lbl in self.temp_rows.values():
@@ -1644,6 +2058,37 @@ class ThermalPage:
             lbl.add_css_class("lvl-" + level_for(t["c"], 65, 80, 92))
         self.temp_group.set_description(_("{n} sensors active").format(n=len(temps)) if temps else
                                         _("No temperature sensors found"))
+        self._update_perf(d)
+
+    def _update_perf(self, d):
+        cpu, f, gpu = self._cpu, d["cpufreq"], d.get("gpu")
+        self.r_cpu.value.set_label(cpu["pretty"] or "–")
+        self.r_cpu.set_subtitle(_("{n} threads").format(n=cpu["threads"]) if cpu["threads"] else "")
+        ghz = d["cpu"].get("ghz")
+        self.r_freq.value.set_label(f"{num(ghz, 2)} GHz" if ghz else "–")
+        if f["min_ghz"] and f["max_ghz"]:
+            self.r_freq.set_subtitle(_("Average of all threads, range {min} to {max} GHz").format(
+                min=num(f["min_ghz"], 1), max=num(f["max_ghz"], 1)))
+        driver = f["driver"] or "–"
+        if f["pstate"]:
+            driver += f" ({f['pstate']})"
+        self.r_driver.value.set_label(driver)
+        self.r_driver.set_subtitle(_("Governor: {governor}").format(governor=f["governor"]) if f["governor"] else "")
+        self.r_epp.set_visible(f["epp"] is not None)
+        if f["epp"]:
+            self.r_epp.value.set_label(_(EPP_NAMES[f["epp"]]) if f["epp"] in EPP_NAMES else f["epp"])
+            self.r_epp.set_subtitle(f["epp"])
+        self.r_turbo.set_visible(f["turbo"] is not None)
+        if f["turbo"] is not None:
+            self.r_turbo.value.set_label(_("On") if f["turbo"] else _("Off"))
+        self.r_gpu.set_visible(gpu is not None)
+        if gpu:
+            mhz = gpu["act"] if gpu["act"] is not None else gpu["cur"]
+            self.r_gpu.value.set_label("–" if mhz is None else (_("idle") if mhz == 0 else f"{num(mhz, 0)} MHz"))
+            sub = f"{gpu['driver']} · {gpu['card']}"
+            if gpu["min"] and gpu["max"]:
+                sub += "  ·  " + _("range {min} to {max} MHz").format(min=num(gpu["min"], 0), max=num(gpu["max"], 0))
+            self.r_gpu.set_subtitle(sub)
 
 
 class StoragePage:
@@ -1989,8 +2434,10 @@ class ControlsPage:
         g = Adw.PreferencesGroup(title=_("Lighting"),
                                  description=_("Set via systemd-logind, without any root privileges"))
         self.lights = []
+        self.kbd = KeyboardLight.find()
         for title, icon, dev in ((_("Screen"), "display-brightness-symbolic", Backlight.find_display()),
-                                 (_("Keyboard"), "keyboard-brightness-symbolic", Backlight.find_keyboard())):
+                                 (_("Keyboard"), "keyboard-brightness-symbolic",
+                                  self.kbd.backlight if self.kbd else None)):
             row = Adw.ActionRow(title=title)
             row.add_prefix(Gtk.Image(icon_name=icon))
             if dev and dev.max:
@@ -2009,6 +2456,8 @@ class ControlsPage:
             else:
                 row.set_subtitle(_("Not found"))
             g.add(row)
+        if self.kbd and self.kbd.rgb:
+            self._add_color_row(g)
         page.add(g)
 
         g2 = Adw.PreferencesGroup(title=_("Power"))
@@ -2044,6 +2493,53 @@ class ControlsPage:
         g2.add(self.sw_awake)
         page.add(g2)
         self.widget = page
+
+    def _add_color_row(self, group):
+        n = len(self.kbd.rgb_paths)
+        row = Adw.ActionRow(title=_("Keyboard color"),
+                            subtitle=(_("{n} lighting zones or keys, TuxPilot sets one color for all of them").format(n=n)
+                                      if n > 1 else _("Asks for your password via polkit")))
+        row.add_prefix(Gtk.Image(icon_name="tuxpilot-palette-symbolic"))
+        self.color_btn = Gtk.ColorDialogButton(dialog=Gtk.ColorDialog(with_alpha=False), valign=Gtk.Align.CENTER)
+        cur = self.kbd.color()
+        if cur:
+            c = Gdk.RGBA()
+            c.red, c.green, c.blue, c.alpha = cur[0] / 255, cur[1] / 255, cur[2] / 255, 1
+            self.color_btn.set_rgba(c)
+        apply = Gtk.Button(valign=Gtk.Align.CENTER, css_classes=["pill-small"])
+        content = Gtk.Box(spacing=6)
+        content.append(Gtk.Image(icon_name="tuxpilot-shield-symbolic"))
+        content.append(Gtk.Label(label=_("Apply")))
+        apply.set_child(content)
+        apply.connect("clicked", self._on_color)
+        row.add_suffix(self.color_btn)
+        row.add_suffix(apply)
+        group.add(row)
+
+    def _on_color(self, btn):
+        c = self.color_btn.get_rgba()
+        argv = self.kbd.color_argv(round(c.red * 255), round(c.green * 255), round(c.blue * 255))
+        try:
+            proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_MERGE)
+        except GLib.Error as exc:
+            self.win.toast(_("Could not start: {error}").format(error=exc.message))
+            return
+        btn.set_sensitive(False)
+
+        def done(p, res):
+            btn.set_sensitive(True)
+            try:
+                p.communicate_utf8_finish(res)
+            except GLib.Error:
+                pass
+            code = p.get_exit_status()
+            if code == 0:
+                self.win.toast(_("Keyboard color set"))
+            elif code in (126, 127) and argv[0] == "pkexec":
+                self.win.toast(_("Cancelled or not authorized"))
+            else:
+                self.win.toast(_("Could not set the keyboard color"))
+        proc.communicate_utf8_async(None, None, done)
 
     @staticmethod
     def _power_hint():
@@ -2081,7 +2577,7 @@ class ControlsPage:
         if sw.get_active() and not self._cookie:
             self._cookie = app.inhibit(self.win, Gtk.ApplicationInhibitFlags.IDLE |
                                        Gtk.ApplicationInhibitFlags.SUSPEND, _("TuxPilot: Stay awake"))
-            self.win.toast(_("Your Mac stays awake until you switch this off again"))
+            self.win.toast(_("Your laptop stays awake until you switch this off again"))
         elif not sw.get_active() and self._cookie:
             app.uninhibit(self._cookie)
             self._cookie = 0
@@ -2452,6 +2948,8 @@ class MainWindow(Adw.ApplicationWindow):
         self.config = load_config()
         self._last_heat_note = 0
 
+        self.battery = Battery()
+        self.gpu = IntelGpu.find()
         self.toasts = Adw.ToastOverlay()
         self.stack = Adw.ViewStack()
         self.toasts.set_child(self.stack)
@@ -2476,6 +2974,9 @@ class MainWindow(Adw.ApplicationWindow):
                                  ("maintenance", _("Cleanup"), "tuxpilot-broom-symbolic")):
             self.stack.add_titled_with_icon(self.pages[key].widget, key, title, icon)
         self.stack.connect("notify::visible-child-name", self._on_page)
+        start = os.environ.get("TUXPILOT_PAGE")  # nur für Screenshots und Tests
+        if start in self.pages:
+            self.stack.set_visible_child_name(start)
 
         header = Adw.HeaderBar()
         self.switcher = Adw.ViewSwitcher(stack=self.stack, policy=Adw.ViewSwitcherPolicy.WIDE)
@@ -2514,7 +3015,6 @@ class MainWindow(Adw.ApplicationWindow):
                                                self.switcher_bar.set_reveal(False)))
             self.add_breakpoint(bp)
 
-        self.battery = Battery()
         self.cpu = CpuSampler()
         self.procs = ProcSampler()
         self.disk = DiskSampler()
@@ -2559,6 +3059,7 @@ class MainWindow(Adw.ApplicationWindow):
         temps, fans = Hwmon.scan()
         return {
             "sys": system_info(), "temps": temps, "fans": fans, "cpu_temp": Hwmon.cpu_temp(temps),
+            "cpufreq": cpufreq_info(), "gpu": self.gpu.snapshot() if self.gpu else None,
             "cpu": self.cpu.sample(), "mem": memory_info(), "bat": self.battery.snapshot(),
             "procs": self.procs.sample(), "disk": self.disk.sample(), "net": self.net.sample(),
         }
@@ -2585,7 +3086,7 @@ class MainWindow(Adw.ApplicationWindow):
             return
         self._last_heat_note = time.monotonic()
         n = Gio.Notification.new(_("CPU at {temp} °C").format(temp=f"{t:.0f}"))
-        n.set_body(_("Your MacBook is getting very hot right now. A look at the process list shows who is to blame."))
+        n.set_body(_("Your laptop is getting very hot right now. A look at the process list shows who is to blame."))
         n.set_priority(Gio.NotificationPriority.HIGH)
         n.set_default_action("app.show-processes")
         self.get_application().send_notification("tuxpilot-heat", n)
@@ -2632,8 +3133,9 @@ class TuxPilotApp(Adw.Application):
     def _about(self, *_a):
         kw = dict(application_name=APP_NAME, application_icon=APP_ID, version=VERSION,
                   developer_name="Frankie & Claudia",
-                  comments=_("Control center for your Intel MacBook under Linux: battery, thermals, fans, "
-                             "brightness, power profiles, processes and system maintenance."),
+                  comments=_("Control center for Linux laptops with Intel processors: battery and charge limit, "
+                             "thermals, brightness, power profiles, processes and system maintenance. "
+                             "A spin-off of MacPilot."),
                   website="https://github.com/netlusche/TuxPilot",
                   translator_credits=_("translator-credits"),
                   license_type=Gtk.License.MIT_X11)
@@ -2646,30 +3148,91 @@ class TuxPilotApp(Adw.Application):
 def diagnose():
     print(_("{app} {version} – diagnostics (sysfs: {sys})").format(app=APP_NAME, version=VERSION, sys=SYS) + "\n")
     info = system_info()
+    dev = device_info()
+    cpu = cpu_info()
     nf = _("not found")
-    print(_("Device:   {model}  [{product}]").format(model=info["model"], product=info["product"]))
+    print(_("Device:   {model}").format(model=info["model"]))
+    raw = dev["raw"]
+    print("          DMI: " + " / ".join(f"{k}={raw[k] or '–'}" for k in
+                                         ("sys_vendor", "product_name", "product_version", "board_name")))
     print(_("System:   {distro}, kernel {kernel}").format(distro=info["distro"], kernel=info["kernel"]))
     print(_("Language: {lang}").format(lang=LANG))
     print(f"libadwaita {Adw.get_major_version()}.{Adw.get_minor_version()}, "
           f"GTK {Gtk.get_major_version()}.{Gtk.get_minor_version()}\n")
+
+    print(_("Processor: {model} ({vendor}, {n} threads)").format(
+        model=cpu["model"] or nf, vendor=cpu["vendor"] or "?", n=cpu["threads"]))
+    if cpu["vendor"] and not cpu["intel"]:
+        print("          " + _("Not an Intel processor, TuxPilot is built for Intel laptops."))
+    f = cpufreq_info()
+    print(_("cpufreq:   driver {driver}, status {status}, governor {governor}").format(
+        driver=f["driver"] or nf, status=f["pstate"] or "–", governor=f["governor"] or "–"))
+    if f["min_ghz"] and f["max_ghz"]:
+        print("          " + _("range {min} to {max} GHz, turbo {turbo}").format(
+            min=num(f["min_ghz"], 2), max=num(f["max_ghz"], 2),
+            turbo="–" if f["turbo"] is None else (_("on") if f["turbo"] else _("off"))))
+    print(_("EPP:       {epp}  (available: {choices})").format(epp=f["epp"] or nf,
+                                                              choices=" ".join(f["epp_choices"]) or "–"))
+    gpu = IntelGpu.find()
+    if gpu:
+        g = gpu.snapshot()
+        print(_("Graphics:  {driver} on {card}, now {act} MHz (requested {cur}), range {min} to {max} MHz").format(
+            driver=g["driver"], card=g["card"], act=g["act"], cur=g["cur"], min=g["min"], max=g["max"]))
+        print(f"          {gpu.freq_dir}")
+    else:
+        print(_("Graphics:  {state}").format(state=_("no readable Intel graphics (i915/xe) found")))
+
     b = Battery()
-    print(_("Battery:  {path}").format(path=b.path or nf))
+    print("\n" + _("Battery:  {path}").format(path=b.path or nf))
     if b.path:
         s = b.snapshot()
         if s.get("health"):
             print("          " + _("{capacity} %, {status}, health {health} %, cycles {cycles}").format(
-                capacity=s.get("capacity"), status=s.get("status"), health=num(s["health"]), cycles=s.get("cycles")))
+                capacity=s.get("capacity"), status=s.get("status"), health=num(s["health"]),
+                cycles=s.get("cycles") or "–"))
+        cc = ChargeControl(b.path)
+        snap = cc.snapshot()
+        for name, have, value in (("charge_control_end_threshold", cc.has_end, snap["end"]),
+                                  ("charge_control_start_threshold", cc.has_start, snap["start"]),
+                                  ("charge_types", cc.has_types, " ".join(snap["types"]) +
+                                   (f" (active: {snap['type']})" if snap["type"] else ""))):
+            print(f"          {name:<31} {value if have else nf}")
+        print("          " + _("Charge limit service: {state}").format(
+            state=_("installed") if ChargeControl.persistent() else _("not installed")))
+        mgr = ChargeControl.manager()
+        if mgr:
+            print("          " + _("Managed by: {service}").format(service=mgr))
+
     temps, fans = Hwmon.scan()
+    print("\n" + _("hwmon chips:"))
+    for h, chip, driver in Hwmon.hwmon_chips():
+        print(f"  {h:<9} {chip:<18} {driver}")
+    zones = Hwmon.thermal_zones()
+    if zones:
+        print(_("Thermal zones: {zones}").format(zones=", ".join(f"{z['chip']} {num(z['c'])} °C" for z in zones)))
     print("\n" + _("Temperature sensors: {n}").format(n=len(temps)))
     for t in temps:
         title, sub = Hwmon.pretty_temp(t)
         print(f"  {t['c']:6.1f} °C  {title} ({sub})")
     print("\n" + _("Fans: {n}").format(n=len(fans)))
-    for i, f in enumerate(fans):
-        print(f"  {f['rpm']:5d} {rpm_unit()}  {Hwmon.pretty_fan(f, i, len(fans))}  (min {f['min']}, max {f['max']})")
-    d, k = Backlight.find_display(), Backlight.find_keyboard()
+    for i, fan in enumerate(fans):
+        print(f"  {fan['rpm']:5d} {rpm_unit()}  {Hwmon.pretty_fan(fan, i, len(fans))}  "
+              f"(min {fan['min']}, max {fan['max']})")
+    tux = tuxedo_status()
+    if tux["modules"] or tux["io"] or "TUXEDO" in (dev["vendor"] or ""):
+        print(_("TUXEDO drivers: {modules}, /dev/tuxedo_io {io}").format(
+            modules=", ".join(tux["modules"]) or _("not loaded"), io=_("present") if tux["io"] else _("missing")))
+        if tux["io"] and not fans:
+            print("  " + _("Fan speeds are only available via ioctl (tuxedo_io), TuxPilot doesn’t use that."))
+
+    d = Backlight.find_display()
+    k = KeyboardLight.find()
     print("\n" + _("Display backlight:  {path}").format(path=d.path if d else nf))
-    print(_("Keyboard backlight: {path}").format(path=k.path if k else nf))
+    print(_("Keyboard backlight: {path}").format(path=k.backlight.path if k else nf))
+    if k:
+        print("  " + ngettext("{n} LED, ", "{n} LEDs, ", len(k.paths)).format(n=len(k.paths)) +
+              (_("RGB ({channels}), color {color}").format(channels=" ".join(k.channels()), color=k.color())
+               if k.rgb else _("single color")))
     pp = PowerProfiles()
     if pp.available:
         print(_("Power profiles:     {profiles}, active: {active}").format(profiles=", ".join(pp.profiles()),
@@ -2680,7 +3243,6 @@ def diagnose():
     print("\n" + _("Distribution family: {family}").format(family=distro_family() or "–"))
     print(_("Package manager:     {name}").format(name=backend.name if backend else nf))
     print(_("Flatpak:             {state}").format(state=_("yes") if Flatpak.available() else _("no")))
-    print(_("Apple hardware:      {state}").format(state=_("yes") if is_apple_hardware() else _("no")))
     drv = drives()
     print("\n" + _("udisks2:             {state}").format(
         state=_("not available") if drv is None else ngettext("{n} drive", "{n} drives", len(drv)).format(n=len(drv))))
@@ -2689,8 +3251,9 @@ def diagnose():
         health = _("no SMART data") if not sm or not sm["updated"] else (
             _("SMART: problem") if sm["failing"] else _("SMART: OK"))
         print(f"  {dv['model'] or '?'}  ({human_bytes(dv['size'])}, {health})")
-    for f in filesystems():
-        print(f"  {f['mount']:<14} {human_bytes(f['free']):>10} / {human_bytes(f['total']):<10} {f['device']} ({f['fstype']})")
+    for fs in filesystems():
+        print(f"  {fs['mount']:<14} {human_bytes(fs['free']):>10} / {human_bytes(fs['total']):<10} "
+              f"{fs['device']} ({fs['fstype']})")
     ni = NetworkInfo()
     print("\n" + _("NetworkManager:      {state}").format(state=_("yes") if ni.nm_available() else _("no")))
     for name, kind in NetSampler.interfaces():

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TuxPilot 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/netlusche/TuxPilot/issues\n"
-"POT-Creation-Date: 2026-11-28 18:30+0100\n"
+"POT-Creation-Date: 2026-11-28 18:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,1321 +18,1485 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: tuxpilot.py:87
+#: tuxpilot.py:94
 msgid "RPM"
 msgstr ""
 
-#: tuxpilot.py:128
-msgid "Ambient air"
-msgstr ""
-
-#: tuxpilot.py:129 tuxpilot.py:364 tuxpilot.py:1357 tuxpilot.py:2470
-msgid "Battery"
-msgstr ""
-
-#: tuxpilot.py:129
-msgid "Battery, sensor 1"
-msgstr ""
-
-#: tuxpilot.py:129
-msgid "Battery, sensor 2"
-msgstr ""
-
-#: tuxpilot.py:130
-msgid "Battery, sensor 3"
-msgstr ""
-
-#: tuxpilot.py:131
-msgid "CPU proximity"
-msgstr ""
-
-#: tuxpilot.py:131
-msgid "CPU (virtual)"
-msgstr ""
-
-#: tuxpilot.py:131
-msgid "CPU (filtered)"
-msgstr ""
-
-#: tuxpilot.py:132
-msgid "CPU die"
-msgstr ""
-
-#: tuxpilot.py:132
-msgid "CPU heatsink"
-msgstr ""
-
-#: tuxpilot.py:133
-msgid "CPU core 1"
-msgstr ""
-
-#: tuxpilot.py:133
-msgid "CPU core 2"
-msgstr ""
-
-#: tuxpilot.py:133
-msgid "CPU core 3"
-msgstr ""
-
-#: tuxpilot.py:133
-msgid "CPU core 4"
-msgstr ""
-
-#: tuxpilot.py:134
-msgid "Intel graphics (PECI)"
-msgstr ""
-
-#: tuxpilot.py:134
-msgid "System agent (PECI)"
-msgstr ""
-
-#: tuxpilot.py:134
-msgid "CPU (PECI)"
-msgstr ""
-
-#: tuxpilot.py:135
-msgid "GPU proximity"
-msgstr ""
-
-#: tuxpilot.py:135
-msgid "GPU die"
-msgstr ""
-
-#: tuxpilot.py:135
-msgid "GPU heatsink"
-msgstr ""
-
-#: tuxpilot.py:135
-msgid "GPU die 2"
-msgstr ""
-
-#: tuxpilot.py:136
-msgid "SSD, sensor A"
-msgstr ""
-
-#: tuxpilot.py:136
-msgid "SSD, sensor B"
-msgstr ""
-
-#: tuxpilot.py:136
-msgid "SSD, sensor C"
-msgstr ""
-
-#: tuxpilot.py:137 tuxpilot.py:1767
-msgid "SSD"
-msgstr ""
-
-#: tuxpilot.py:137
-msgid "SSD proximity"
-msgstr ""
-
-#: tuxpilot.py:138
-msgid "Memory proximity"
-msgstr ""
-
-#: tuxpilot.py:138 tuxpilot.py:1356
-msgid "Memory"
-msgstr ""
-
-#: tuxpilot.py:139
-msgid "Platform controller (PCH)"
-msgstr ""
-
-#: tuxpilot.py:139
-msgid "PCH proximity"
-msgstr ""
-
-#: tuxpilot.py:140
-msgid "Palm rest"
-msgstr ""
-
-#: tuxpilot.py:140
-msgid "Palm rest 2"
-msgstr ""
-
-#: tuxpilot.py:141
-msgid "Case bottom"
-msgstr ""
-
-#: tuxpilot.py:141
-msgid "Case bottom 2"
-msgstr ""
-
-#: tuxpilot.py:142
-msgid "Wi-Fi module"
-msgstr ""
-
-#: tuxpilot.py:142
-msgid "Logic board"
-msgstr ""
-
-#: tuxpilot.py:142
-msgid "Thunderbolt"
-msgstr ""
-
-#: tuxpilot.py:142
-msgid "Thunderbolt 2"
-msgstr ""
-
-#: tuxpilot.py:143
-msgid "Heat pipe 1"
-msgstr ""
-
-#: tuxpilot.py:143
-msgid "Heat pipe 2"
-msgstr ""
-
-#: tuxpilot.py:143
-msgid "Display"
-msgstr ""
-
-#: tuxpilot.py:143
-msgid "Display 2"
-msgstr ""
-
-#: tuxpilot.py:147
+#: tuxpilot.py:97
 msgid "Charging"
 msgstr ""
 
-#: tuxpilot.py:148
+#: tuxpilot.py:98
 msgid "Discharging"
 msgstr ""
 
-#: tuxpilot.py:149
+#: tuxpilot.py:99
 msgid "Fully charged"
 msgstr ""
 
-#: tuxpilot.py:150
+#: tuxpilot.py:100
 msgid "Not charging (on power adapter)"
 msgstr ""
 
-#: tuxpilot.py:151
+#: tuxpilot.py:101
 msgid "Unknown"
 msgstr ""
 
-#: tuxpilot.py:154
+#: tuxpilot.py:104
 msgid "Power Saver"
 msgstr ""
 
-#: tuxpilot.py:154
+#: tuxpilot.py:104
 msgid "Balanced"
 msgstr ""
 
-#: tuxpilot.py:154
+#: tuxpilot.py:104 tuxpilot.py:779
 msgid "Performance"
 msgstr ""
 
-#: tuxpilot.py:195
+#: tuxpilot.py:145
 #, python-brace-format
 msgid "{d} day, {h} h"
 msgid_plural "{d} days, {h} h"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tuxpilot.py:197
+#: tuxpilot.py:147
 #, python-brace-format
 msgid "{h} h {m} min"
 msgstr ""
 
-#: tuxpilot.py:198
+#: tuxpilot.py:148
 #, python-brace-format
 msgid "{m} min"
 msgstr ""
 
-#: tuxpilot.py:356
-msgid "SMC sensor"
+#: tuxpilot.py:262
+msgid "NVMe SSD"
 msgstr ""
 
-#: tuxpilot.py:359
+#: tuxpilot.py:262
+msgid "ACPI zone"
+msgstr ""
+
+#: tuxpilot.py:262
+msgid "CPU package (thermal zone)"
+msgstr ""
+
+#: tuxpilot.py:263 tuxpilot.py:1690 tuxpilot.py:1967
+msgid "Intel graphics"
+msgstr ""
+
+#: tuxpilot.py:263
+msgid "ThinkPad embedded controller"
+msgstr ""
+
+#: tuxpilot.py:264
+msgid "Dell embedded controller"
+msgstr ""
+
+#: tuxpilot.py:264
+msgid "Embedded controller"
+msgstr ""
+
+#: tuxpilot.py:265
+msgid "Memory module"
+msgstr ""
+
+#: tuxpilot.py:265 tuxpilot.py:2271 tuxpilot.py:2272 tuxpilot.py:2354
+msgid "Wi-Fi"
+msgstr ""
+
+#: tuxpilot.py:266 tuxpilot.py:1611 tuxpilot.py:2968
+msgid "Battery"
+msgstr ""
+
+#: tuxpilot.py:266
+msgid "Battery 2"
+msgstr ""
+
+#: tuxpilot.py:360
 msgid "CPU package"
 msgstr ""
 
-#: tuxpilot.py:361
+#: tuxpilot.py:362
 #, python-brace-format
 msgid "CPU core {n}"
 msgstr ""
 
-#: tuxpilot.py:362
-msgid "NVMe SSD"
+#: tuxpilot.py:366
+msgid "Platform controller (PCH)"
 msgstr ""
 
-#: tuxpilot.py:362
-msgid "ACPI zone"
-msgstr ""
-
-#: tuxpilot.py:362 tuxpilot.py:363
-msgid "AMD graphics"
-msgstr ""
-
-#: tuxpilot.py:363
-msgid "Platform controller"
-msgstr ""
-
-#: tuxpilot.py:364 tuxpilot.py:1826 tuxpilot.py:1827 tuxpilot.py:1909
-msgid "Wi-Fi"
-msgstr ""
-
-#: tuxpilot.py:372
+#: tuxpilot.py:379
 msgid "Left fan"
 msgstr ""
 
-#: tuxpilot.py:374
+#: tuxpilot.py:381
 msgid "Right fan"
 msgstr ""
 
-#: tuxpilot.py:375
+#: tuxpilot.py:383
+msgid "Graphics fan"
+msgstr ""
+
+#: tuxpilot.py:385
+msgid "Processor fan"
+msgstr ""
+
+#: tuxpilot.py:386
 msgid "Fan"
 msgstr ""
 
-#: tuxpilot.py:375
+#: tuxpilot.py:386
 #, python-brace-format
 msgid "Fan {n}"
 msgstr ""
 
-#: tuxpilot.py:706
+#: tuxpilot.py:753
 msgid "Unknown device"
 msgstr ""
 
-#: tuxpilot.py:974 tuxpilot.py:2210
+#: tuxpilot.py:779
+msgid "Firmware default"
+msgstr ""
+
+#: tuxpilot.py:780
+msgid "Balanced, leaning to performance"
+msgstr ""
+
+#: tuxpilot.py:781
+msgid "Balanced, leaning to power saving"
+msgstr ""
+
+#: tuxpilot.py:781
+msgid "Power saving"
+msgstr ""
+
+#: tuxpilot.py:840
+msgid "Standard"
+msgstr ""
+
+#: tuxpilot.py:840
+msgid "Fast"
+msgstr ""
+
+#: tuxpilot.py:840
+msgid "Trickle"
+msgstr ""
+
+#: tuxpilot.py:841
+msgid "Adaptive"
+msgstr ""
+
+#: tuxpilot.py:841
+msgid "Custom thresholds"
+msgstr ""
+
+#: tuxpilot.py:841
+msgid "Long life"
+msgstr ""
+
+#: tuxpilot.py:842
+msgid "Bypass"
+msgstr ""
+
+#: tuxpilot.py:1228 tuxpilot.py:2706
 msgid "Delete old versions"
 msgstr ""
 
-#: tuxpilot.py:975
+#: tuxpilot.py:1229
 msgid "Package cache cleaned, 2 versions per package are kept"
 msgstr ""
 
-#: tuxpilot.py:980 tuxpilot.py:2215
+#: tuxpilot.py:1234 tuxpilot.py:2711
 msgid "Cache of uninstalled packages"
 msgstr ""
 
-#: tuxpilot.py:980
+#: tuxpilot.py:1234
 msgid "Packages that are no longer installed at all"
 msgstr ""
 
-#: tuxpilot.py:981 tuxpilot.py:1008 tuxpilot.py:2216 tuxpilot.py:2230
+#: tuxpilot.py:1235 tuxpilot.py:1262 tuxpilot.py:2712 tuxpilot.py:2726
 msgid "Remove"
 msgstr ""
 
-#: tuxpilot.py:981
+#: tuxpilot.py:1235
 msgid "Cache of uninstalled packages emptied"
 msgstr ""
 
-#: tuxpilot.py:984
+#: tuxpilot.py:1238
 msgid "Requires pacman-contrib (official repository)"
 msgstr ""
 
-#: tuxpilot.py:998
+#: tuxpilot.py:1252
 msgid ""
 "Note: apt autoremove may also remove old kernels. Please check the list "
 "carefully."
 msgstr ""
 
-#: tuxpilot.py:1004 tuxpilot.py:1029 tuxpilot.py:2224
+#: tuxpilot.py:1258 tuxpilot.py:1283 tuxpilot.py:2720
 msgid "Empty"
 msgstr ""
 
-#: tuxpilot.py:1004 tuxpilot.py:1029
+#: tuxpilot.py:1258 tuxpilot.py:1283
 msgid "Package cache emptied"
 msgstr ""
 
-#: tuxpilot.py:1007
+#: tuxpilot.py:1261
 msgid "Outdated packages in cache"
 msgstr ""
 
-#: tuxpilot.py:1007
+#: tuxpilot.py:1261
 msgid "Package files that can no longer be downloaded"
 msgstr ""
 
-#: tuxpilot.py:1008
+#: tuxpilot.py:1262
 msgid "Outdated packages removed from cache"
 msgstr ""
 
-#: tuxpilot.py:1346
+#: tuxpilot.py:1595
 msgid ""
-"TuxPilot is built for Intel MacBooks up to 2015, some areas stay empty on "
-"this device."
+"TuxPilot is built for laptops with Intel processors, some areas may stay "
+"empty on this device."
 msgstr ""
 
-#: tuxpilot.py:1355
+#: tuxpilot.py:1608
 msgid "CPU temperature"
 msgstr ""
 
-#: tuxpilot.py:1355 tuxpilot.py:1561
+#: tuxpilot.py:1608 tuxpilot.py:1955
 msgid "Fans"
 msgstr ""
 
-#: tuxpilot.py:1356
+#: tuxpilot.py:1609
+msgid "Graphics"
+msgstr ""
+
+#: tuxpilot.py:1610
 msgid "CPU load"
 msgstr ""
 
-#: tuxpilot.py:1372
+#: tuxpilot.py:1610
+msgid "Memory"
+msgstr ""
+
+#: tuxpilot.py:1628
 msgid "Temperature history"
 msgstr ""
 
-#: tuxpilot.py:1373
+#: tuxpilot.py:1629
 msgid "Load history"
 msgstr ""
 
-#: tuxpilot.py:1377
+#: tuxpilot.py:1633
 msgid "last 3 minutes"
 msgstr ""
 
-#: tuxpilot.py:1381
+#: tuxpilot.py:1637
 msgid "What’s heating up?"
 msgstr ""
 
-#: tuxpilot.py:1382
+#: tuxpilot.py:1638
 msgid "The three processes with the highest CPU load"
 msgstr ""
 
-#: tuxpilot.py:1395
+#: tuxpilot.py:1651
 #, python-brace-format
 msgid "{distro}  ·  Kernel {kernel}  ·  up for {uptime}"
 msgstr ""
 
-#: tuxpilot.py:1400
+#: tuxpilot.py:1656
 #, python-brace-format
 msgid "{free} free on the system drive"
 msgstr ""
 
-#: tuxpilot.py:1405
+#: tuxpilot.py:1663
 #, python-brace-format
 msgid "Network ↓ {down}  ↑ {up}"
 msgstr ""
 
-#: tuxpilot.py:1412
+#: tuxpilot.py:1670
 msgid "no sensor"
 msgstr ""
 
-#: tuxpilot.py:1412
+#: tuxpilot.py:1670
 msgid "All relaxed"
 msgstr ""
 
-#: tuxpilot.py:1413
+#: tuxpilot.py:1671
 msgid "Warm"
 msgstr ""
 
-#: tuxpilot.py:1413
+#: tuxpilot.py:1671
 msgid "Hot"
 msgstr ""
 
-#: tuxpilot.py:1413
+#: tuxpilot.py:1671
 msgid "Very hot"
 msgstr ""
 
-#: tuxpilot.py:1425
+#: tuxpilot.py:1689 tuxpilot.py:1698 tuxpilot.py:2087
+msgid "idle"
+msgstr ""
+
+#: tuxpilot.py:1690
+#, python-brace-format
+msgid "up to {max} MHz"
+msgstr ""
+
+#: tuxpilot.py:1697
 #, python-brace-format
 msgid "{n} fan"
 msgid_plural "{n} fans"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tuxpilot.py:1426
-msgid "idle"
-msgstr ""
-
-#: tuxpilot.py:1429
+#: tuxpilot.py:1701
 msgid "no fan sensor"
 msgstr ""
 
-#: tuxpilot.py:1434
+#: tuxpilot.py:1706 tuxpilot.py:2066
 #, python-brace-format
 msgid "{n} threads"
 msgstr ""
 
-#: tuxpilot.py:1435
+#: tuxpilot.py:1707
 #, python-brace-format
 msgid "{ghz} GHz avg · {threads}"
 msgstr ""
 
-#: tuxpilot.py:1443
+#: tuxpilot.py:1715
 #, python-brace-format
 msgid "{used} of {total}"
 msgstr ""
 
-#: tuxpilot.py:1454 tuxpilot.py:1515
+#: tuxpilot.py:1726 tuxpilot.py:1789
 msgid "No battery found"
 msgstr ""
 
-#: tuxpilot.py:1459 tuxpilot.py:2149
+#: tuxpilot.py:1731 tuxpilot.py:2645
 #, python-brace-format
 msgid "PID {pid} · {ram} RAM"
 msgstr ""
 
-#: tuxpilot.py:1468
+#: tuxpilot.py:1741
 msgid "health"
 msgstr ""
 
-#: tuxpilot.py:1469
+#: tuxpilot.py:1742
 msgid "charged"
 msgstr ""
 
-#: tuxpilot.py:1472
+#: tuxpilot.py:1745
 msgid "Battery health"
 msgstr ""
 
-#: tuxpilot.py:1474
+#: tuxpilot.py:1747
 msgid "Charge level"
 msgstr ""
 
-#: tuxpilot.py:1479
+#: tuxpilot.py:1752
 msgid "Condition"
 msgstr ""
 
-#: tuxpilot.py:1480
+#: tuxpilot.py:1753
 msgid "Status"
 msgstr ""
 
-#: tuxpilot.py:1481
+#: tuxpilot.py:1754
 msgid "Power adapter"
 msgstr ""
 
-#: tuxpilot.py:1482
+#: tuxpilot.py:1755
 msgid "Power draw"
 msgstr ""
 
-#: tuxpilot.py:1483
+#: tuxpilot.py:1756
 msgid "Time remaining (estimated)"
 msgstr ""
 
-#: tuxpilot.py:1484
+#: tuxpilot.py:1757
 msgid "Voltage"
 msgstr ""
 
-#: tuxpilot.py:1489
+#: tuxpilot.py:1764
 msgid "Wear"
 msgstr ""
 
-#: tuxpilot.py:1490
-#, python-format, python-brace-format
+#: tuxpilot.py:1765
 msgid ""
-"For MacBooks from 2010 on, Apple names {limit} charge cycles as a guideline. "
-"Below about 80 % health a battery replacement is worth it."
+"Health compares today’s full capacity with the design capacity. Below about "
+"80 %, a battery replacement is worth considering."
 msgstr ""
 
-#: tuxpilot.py:1493
+#: tuxpilot.py:1767
 msgid "Charge cycles"
 msgstr ""
 
-#: tuxpilot.py:1494
+#: tuxpilot.py:1768
 msgid "Current charge"
 msgstr ""
 
-#: tuxpilot.py:1495
+#: tuxpilot.py:1769
 msgid "Full capacity today"
 msgstr ""
 
-#: tuxpilot.py:1496
+#: tuxpilot.py:1770
 msgid "Design capacity"
 msgstr ""
 
-#: tuxpilot.py:1501
+#: tuxpilot.py:1775
 msgid "Hardware"
 msgstr ""
 
-#: tuxpilot.py:1502
+#: tuxpilot.py:1776
 msgid "Manufacturer"
 msgstr ""
 
-#: tuxpilot.py:1503
+#: tuxpilot.py:1777
 msgid "Model"
 msgstr ""
 
-#: tuxpilot.py:1504
+#: tuxpilot.py:1778
 msgid "Technology"
 msgstr ""
 
-#: tuxpilot.py:1521
+#: tuxpilot.py:1795
 msgid "Capacity values not available"
 msgstr ""
 
-#: tuxpilot.py:1523
+#: tuxpilot.py:1797
 msgid "Good condition"
 msgstr ""
 
-#: tuxpilot.py:1525
+#: tuxpilot.py:1799
 msgid "Noticeably aged, replacement recommended"
 msgstr ""
 
-#: tuxpilot.py:1527
+#: tuxpilot.py:1801
 msgid "Heavily aged, replacement strongly recommended"
 msgstr ""
 
-#: tuxpilot.py:1534
+#: tuxpilot.py:1808
 msgid "Connected"
 msgstr ""
 
-#: tuxpilot.py:1534
+#: tuxpilot.py:1808
 msgid "Not connected"
 msgstr ""
 
-#: tuxpilot.py:1538
+#: tuxpilot.py:1812
 #, python-brace-format
 msgid "until full: {time}"
 msgstr ""
 
-#: tuxpilot.py:1545
-#, python-brace-format
-msgid "{count} of {limit}"
-msgstr ""
-
-#: tuxpilot.py:1547
+#: tuxpilot.py:1821
 msgid "not reported by the battery"
 msgstr ""
 
-#: tuxpilot.py:1562
-msgid ""
-"Display only. Fan control needs root, and the SMC takes care of it on its "
-"own."
+#: tuxpilot.py:1840
+msgid "Charge limit"
 msgstr ""
 
-#: tuxpilot.py:1564
+#: tuxpilot.py:1848
+msgid "Charging mode"
+msgstr ""
+
+#: tuxpilot.py:1855
+msgid "Stop charging at"
+msgstr ""
+
+#: tuxpilot.py:1856 tuxpilot.py:1862
+msgid "Percent of full capacity"
+msgstr ""
+
+#: tuxpilot.py:1861
+msgid "Start charging below"
+msgstr ""
+
+#: tuxpilot.py:1869 tuxpilot.py:2512
+msgid "Apply"
+msgstr ""
+
+#: tuxpilot.py:1874
+#, python-brace-format
+msgid "{service} manages the charge thresholds, TuxPilot only shows them here."
+msgstr ""
+
+#: tuxpilot.py:1880
+msgid ""
+"Asks for your password via polkit. The limit is restored after every restart."
+msgstr ""
+
+#: tuxpilot.py:1882
+msgid ""
+"Asks for your password via polkit. Many laptops forget the limit on restart, "
+"run ./install.sh --charge-service once to keep it."
+msgstr ""
+
+#: tuxpilot.py:1920
+msgid "The start value must be below the stop value."
+msgstr ""
+
+#: tuxpilot.py:1927 tuxpilot.py:2525 tuxpilot.py:2854
+#, python-brace-format
+msgid "Could not start: {error}"
+msgstr ""
+
+#: tuxpilot.py:1939
+msgid "Charge limit set"
+msgstr ""
+
+#: tuxpilot.py:1941 tuxpilot.py:2539 tuxpilot.py:2869
+msgid "Cancelled or not authorized"
+msgstr ""
+
+#: tuxpilot.py:1943 tuxpilot.py:2871
+#, python-brace-format
+msgid "Exit code {code}"
+msgstr ""
+
+#: tuxpilot.py:1944
+#, python-brace-format
+msgid "The battery rejected the value: {error}"
+msgstr ""
+
+#: tuxpilot.py:1956
+msgid "Display only. The embedded controller controls the fans on its own."
+msgstr ""
+
+#: tuxpilot.py:1960
+msgid "Processor and graphics"
+msgstr ""
+
+#: tuxpilot.py:1961
+msgid "Display only. The power profile and the firmware set these values."
+msgstr ""
+
+#: tuxpilot.py:1962
+msgid "Processor"
+msgstr ""
+
+#: tuxpilot.py:1963
+msgid "Current frequency"
+msgstr ""
+
+#: tuxpilot.py:1963
+msgid "Average of all threads"
+msgstr ""
+
+#: tuxpilot.py:1964
+msgid "Frequency driver"
+msgstr ""
+
+#: tuxpilot.py:1965
+msgid "Energy performance preference (EPP)"
+msgstr ""
+
+#: tuxpilot.py:1966
+msgid "Turbo Boost"
+msgstr ""
+
+#: tuxpilot.py:1972
 msgid "Temperatures"
 msgstr ""
 
-#: tuxpilot.py:1567
+#: tuxpilot.py:1975
 msgid "Heat warning"
 msgstr ""
 
-#: tuxpilot.py:1568
+#: tuxpilot.py:1976
 msgid "Desktop notification while TuxPilot is running"
 msgstr ""
 
-#: tuxpilot.py:1569
+#: tuxpilot.py:1977
 msgid "Warn at high CPU temperature"
 msgstr ""
 
-#: tuxpilot.py:1573
+#: tuxpilot.py:1981
 msgid "Threshold in °C"
 msgstr ""
 
-#: tuxpilot.py:1611
+#: tuxpilot.py:2020
+msgid ""
+"The TUXEDO drivers report fan speeds only through /dev/tuxedo_io, which "
+"TuxPilot doesn’t use."
+msgstr ""
+
+#: tuxpilot.py:2022
+msgid ""
+"This device doesn’t report fan speeds to the kernel. The fans keep working "
+"normally."
+msgstr ""
+
+#: tuxpilot.py:2023
 msgid "No fan sensors found"
 msgstr ""
 
-#: tuxpilot.py:1612
-msgid "Is the applesmc kernel module loaded?"
-msgstr ""
-
-#: tuxpilot.py:1621
+#: tuxpilot.py:2033
 #, python-brace-format
 msgid "Range {min} to {max} {unit}"
 msgstr ""
 
-#: tuxpilot.py:1645
+#: tuxpilot.py:2059
 #, python-brace-format
 msgid "{n} sensors active"
 msgstr ""
 
-#: tuxpilot.py:1646
+#: tuxpilot.py:2060
 msgid "No temperature sensors found"
-msgstr ""
-
-#: tuxpilot.py:1659
-msgid "Drive activity"
-msgstr ""
-
-#: tuxpilot.py:1664
-msgid "read and write, last 3 minutes"
-msgstr ""
-
-#: tuxpilot.py:1668
-msgid "File systems"
-msgstr ""
-
-#: tuxpilot.py:1670 tuxpilot.py:2203
-msgid "Recalculate"
-msgstr ""
-
-#: tuxpilot.py:1676
-msgid "Drives"
-msgstr ""
-
-#: tuxpilot.py:1677
-msgid "Health data (SMART) comes from udisks2 and needs no root privileges"
-msgstr ""
-
-#: tuxpilot.py:1697
-#, python-brace-format
-msgid "read {rate}"
-msgstr ""
-
-#: tuxpilot.py:1698
-#, python-brace-format
-msgid "write {rate}"
-msgstr ""
-
-#: tuxpilot.py:1706
-msgid "System"
-msgstr ""
-
-#: tuxpilot.py:1706
-msgid "Home folder"
-msgstr ""
-
-#: tuxpilot.py:1707
-#, python-brace-format
-msgid "{free} free of {total}"
-msgstr ""
-
-#: tuxpilot.py:1734
-msgid "udisks2 is not available"
-msgstr ""
-
-#: tuxpilot.py:1735
-msgid "Without udisks2 TuxPilot can’t read drive health data."
-msgstr ""
-
-#: tuxpilot.py:1740
-msgid "Unknown drive"
-msgstr ""
-
-#: tuxpilot.py:1748 tuxpilot.py:2690
-msgid "SMART: problem"
-msgstr ""
-
-#: tuxpilot.py:1748 tuxpilot.py:2690
-msgid "SMART: OK"
-msgstr ""
-
-#: tuxpilot.py:1759
-msgid "No drives found"
-msgstr ""
-
-#: tuxpilot.py:1766
-msgid "removable drive"
-msgstr ""
-
-#: tuxpilot.py:1767
-msgid "hard disk"
-msgstr ""
-
-#: tuxpilot.py:1779
-msgid "Capacity"
-msgstr ""
-
-#: tuxpilot.py:1779
-msgid "Type"
-msgstr ""
-
-#: tuxpilot.py:1781
-msgid "Firmware"
-msgstr ""
-
-#: tuxpilot.py:1783
-msgid "Serial number"
-msgstr ""
-
-#: tuxpilot.py:1786 tuxpilot.py:1789 tuxpilot.py:1791
-msgid "Health (SMART)"
-msgstr ""
-
-#: tuxpilot.py:1786 tuxpilot.py:2686
-msgid "not available"
-msgstr ""
-
-#: tuxpilot.py:1789
-msgid "not read yet"
-msgstr ""
-
-#: tuxpilot.py:1791
-msgid "problem detected"
-msgstr ""
-
-#: tuxpilot.py:1791
-msgid "no problems"
-msgstr ""
-
-#: tuxpilot.py:1793
-msgid "Temperature"
-msgstr ""
-
-#: tuxpilot.py:1795
-msgid "Power-on time"
-msgstr ""
-
-#: tuxpilot.py:1795
-#, python-brace-format
-msgid "{hours} hours"
-msgstr ""
-
-#: tuxpilot.py:1797
-msgid "Bad sectors"
-msgstr ""
-
-#: tuxpilot.py:1799
-msgid "Failing attributes"
-msgstr ""
-
-#: tuxpilot.py:1817
-msgid "Throughput"
-msgstr ""
-
-#: tuxpilot.py:1827 tuxpilot.py:1877
-msgid "Switch the wireless network on or off"
-msgstr ""
-
-#: tuxpilot.py:1834
-msgid "Connections"
-msgstr ""
-
-#: tuxpilot.py:1843
-#, python-brace-format
-msgid "down {rate}"
-msgstr ""
-
-#: tuxpilot.py:1844
-#, python-brace-format
-msgid "up {rate}"
-msgstr ""
-
-#: tuxpilot.py:1847
-#, python-brace-format
-msgid "since system start: {down} received, {up} sent"
-msgstr ""
-
-#: tuxpilot.py:1878
-msgid "Switched off by hardware"
-msgstr ""
-
-#: tuxpilot.py:1883
-msgid "Without NetworkManager only basic Wi-Fi data is available."
-msgstr ""
-
-#: tuxpilot.py:1903
-msgid "No network interfaces found"
-msgstr ""
-
-#: tuxpilot.py:1909
-msgid "Ethernet"
-msgstr ""
-
-#: tuxpilot.py:1909
-msgid "VPN"
-msgstr ""
-
-#: tuxpilot.py:1913
-#, python-brace-format
-msgid "Connected to “{ssid}”"
-msgstr ""
-
-#: tuxpilot.py:1915
-#, python-brace-format
-msgid "Signal {pct} %"
-msgstr ""
-
-#: tuxpilot.py:1917
-msgid "Connection active"
-msgstr ""
-
-#: tuxpilot.py:1919
-msgid "No connection"
-msgstr ""
-
-#: tuxpilot.py:1941
-msgid "Network (SSID)"
-msgstr ""
-
-#: tuxpilot.py:1943
-msgid "Signal strength"
-msgstr ""
-
-#: tuxpilot.py:1948
-msgid "Frequency band"
-msgstr ""
-
-#: tuxpilot.py:1950 tuxpilot.py:1952
-msgid "Link speed"
-msgstr ""
-
-#: tuxpilot.py:1954
-msgid "IPv4 address"
-msgstr ""
-
-#: tuxpilot.py:1956
-msgid "IPv6 address"
-msgstr ""
-
-#: tuxpilot.py:1958
-msgid "Gateway"
-msgstr ""
-
-#: tuxpilot.py:1960
-msgid "DNS servers"
-msgstr ""
-
-#: tuxpilot.py:1962
-msgid "MAC address"
-msgstr ""
-
-#: tuxpilot.py:1964
-msgid "Driver"
-msgstr ""
-
-#: tuxpilot.py:1965
-msgid "Received / sent"
-msgstr ""
-
-#: tuxpilot.py:1976
-#, python-brace-format
-msgid "Wi-Fi could not be switched: {error}"
-msgstr ""
-
-#: tuxpilot.py:1979
-msgid "Wi-Fi is switching on …"
-msgstr ""
-
-#: tuxpilot.py:1979
-msgid "Wi-Fi is switching off …"
-msgstr ""
-
-#: tuxpilot.py:1989
-msgid "Lighting"
-msgstr ""
-
-#: tuxpilot.py:1990
-msgid "Set via systemd-logind, without any root privileges"
-msgstr ""
-
-#: tuxpilot.py:1992
-msgid "Screen"
-msgstr ""
-
-#: tuxpilot.py:1993
-msgid "Keyboard"
-msgstr ""
-
-#: tuxpilot.py:2010
-msgid "Not found"
-msgstr ""
-
-#: tuxpilot.py:2014
-msgid "Power"
-msgstr ""
-
-#: tuxpilot.py:2017
-msgid "Power profile"
-msgstr ""
-
-#: tuxpilot.py:2039
-msgid "Stay awake"
-msgstr ""
-
-#: tuxpilot.py:2040
-msgid "Prevents screen lock and suspend while active"
-msgstr ""
-
-#: tuxpilot.py:2051
-msgid "TLP manages power, so the profiles are hidden here."
-msgstr ""
-
-#: tuxpilot.py:2053
-msgid "tuned manages power. With tuned-ppd the profiles appear here."
-msgstr ""
-
-#: tuxpilot.py:2054
-#, python-brace-format
-msgid "power-profiles-daemon is not running. Install it with: {command}"
-msgstr ""
-
-#: tuxpilot.py:2065
-#, python-brace-format
-msgid "Could not set brightness: {error}"
 msgstr ""
 
 #: tuxpilot.py:2070
 #, python-brace-format
-msgid "Switching the profile failed: {error}"
+msgid "Average of all threads, range {min} to {max} GHz"
+msgstr ""
+
+#: tuxpilot.py:2076
+#, python-brace-format
+msgid "Governor: {governor}"
 msgstr ""
 
 #: tuxpilot.py:2083
-msgid "TuxPilot: Stay awake"
+msgid "On"
 msgstr ""
 
-#: tuxpilot.py:2084
-msgid "Your Mac stays awake until you switch this off again"
+#: tuxpilot.py:2083
+msgid "Off"
 msgstr ""
 
-#: tuxpilot.py:2105 tuxpilot.py:2475
-msgid "Processes"
+#: tuxpilot.py:2090
+#, python-brace-format
+msgid "range {min} to {max} MHz"
 msgstr ""
 
-#: tuxpilot.py:2106
-msgid "CPU share of the total power of all cores"
+#: tuxpilot.py:2104
+msgid "Drive activity"
 msgstr ""
 
-#: tuxpilot.py:2123 tuxpilot.py:2154
-msgid "End process"
+#: tuxpilot.py:2109
+msgid "read and write, last 3 minutes"
+msgstr ""
+
+#: tuxpilot.py:2113
+msgid "File systems"
+msgstr ""
+
+#: tuxpilot.py:2115 tuxpilot.py:2699
+msgid "Recalculate"
+msgstr ""
+
+#: tuxpilot.py:2121
+msgid "Drives"
+msgstr ""
+
+#: tuxpilot.py:2122
+msgid "Health data (SMART) comes from udisks2 and needs no root privileges"
+msgstr ""
+
+#: tuxpilot.py:2142
+#, python-brace-format
+msgid "read {rate}"
+msgstr ""
+
+#: tuxpilot.py:2143
+#, python-brace-format
+msgid "write {rate}"
 msgstr ""
 
 #: tuxpilot.py:2151
+msgid "System"
+msgstr ""
+
+#: tuxpilot.py:2151
+msgid "Home folder"
+msgstr ""
+
+#: tuxpilot.py:2152
+#, python-brace-format
+msgid "{free} free of {total}"
+msgstr ""
+
+#: tuxpilot.py:2179
+msgid "udisks2 is not available"
+msgstr ""
+
+#: tuxpilot.py:2180
+msgid "Without udisks2 TuxPilot can’t read drive health data."
+msgstr ""
+
+#: tuxpilot.py:2185
+msgid "Unknown drive"
+msgstr ""
+
+#: tuxpilot.py:2193 tuxpilot.py:3252
+msgid "SMART: problem"
+msgstr ""
+
+#: tuxpilot.py:2193 tuxpilot.py:3252
+msgid "SMART: OK"
+msgstr ""
+
+#: tuxpilot.py:2204
+msgid "No drives found"
+msgstr ""
+
+#: tuxpilot.py:2211
+msgid "removable drive"
+msgstr ""
+
+#: tuxpilot.py:2212
+msgid "hard disk"
+msgstr ""
+
+#: tuxpilot.py:2212
+msgid "SSD"
+msgstr ""
+
+#: tuxpilot.py:2224
+msgid "Capacity"
+msgstr ""
+
+#: tuxpilot.py:2224
+msgid "Type"
+msgstr ""
+
+#: tuxpilot.py:2226
+msgid "Firmware"
+msgstr ""
+
+#: tuxpilot.py:2228
+msgid "Serial number"
+msgstr ""
+
+#: tuxpilot.py:2231 tuxpilot.py:2234 tuxpilot.py:2236
+msgid "Health (SMART)"
+msgstr ""
+
+#: tuxpilot.py:2231 tuxpilot.py:3248
+msgid "not available"
+msgstr ""
+
+#: tuxpilot.py:2234
+msgid "not read yet"
+msgstr ""
+
+#: tuxpilot.py:2236
+msgid "problem detected"
+msgstr ""
+
+#: tuxpilot.py:2236
+msgid "no problems"
+msgstr ""
+
+#: tuxpilot.py:2238
+msgid "Temperature"
+msgstr ""
+
+#: tuxpilot.py:2240
+msgid "Power-on time"
+msgstr ""
+
+#: tuxpilot.py:2240
+#, python-brace-format
+msgid "{hours} hours"
+msgstr ""
+
+#: tuxpilot.py:2242
+msgid "Bad sectors"
+msgstr ""
+
+#: tuxpilot.py:2244
+msgid "Failing attributes"
+msgstr ""
+
+#: tuxpilot.py:2262
+msgid "Throughput"
+msgstr ""
+
+#: tuxpilot.py:2272 tuxpilot.py:2322
+msgid "Switch the wireless network on or off"
+msgstr ""
+
+#: tuxpilot.py:2279
+msgid "Connections"
+msgstr ""
+
+#: tuxpilot.py:2288
+#, python-brace-format
+msgid "down {rate}"
+msgstr ""
+
+#: tuxpilot.py:2289
+#, python-brace-format
+msgid "up {rate}"
+msgstr ""
+
+#: tuxpilot.py:2292
+#, python-brace-format
+msgid "since system start: {down} received, {up} sent"
+msgstr ""
+
+#: tuxpilot.py:2323
+msgid "Switched off by hardware"
+msgstr ""
+
+#: tuxpilot.py:2328
+msgid "Without NetworkManager only basic Wi-Fi data is available."
+msgstr ""
+
+#: tuxpilot.py:2348
+msgid "No network interfaces found"
+msgstr ""
+
+#: tuxpilot.py:2354
+msgid "Ethernet"
+msgstr ""
+
+#: tuxpilot.py:2354
+msgid "VPN"
+msgstr ""
+
+#: tuxpilot.py:2358
+#, python-brace-format
+msgid "Connected to “{ssid}”"
+msgstr ""
+
+#: tuxpilot.py:2360
+#, python-brace-format
+msgid "Signal {pct} %"
+msgstr ""
+
+#: tuxpilot.py:2362
+msgid "Connection active"
+msgstr ""
+
+#: tuxpilot.py:2364
+msgid "No connection"
+msgstr ""
+
+#: tuxpilot.py:2386
+msgid "Network (SSID)"
+msgstr ""
+
+#: tuxpilot.py:2388
+msgid "Signal strength"
+msgstr ""
+
+#: tuxpilot.py:2393
+msgid "Frequency band"
+msgstr ""
+
+#: tuxpilot.py:2395 tuxpilot.py:2397
+msgid "Link speed"
+msgstr ""
+
+#: tuxpilot.py:2399
+msgid "IPv4 address"
+msgstr ""
+
+#: tuxpilot.py:2401
+msgid "IPv6 address"
+msgstr ""
+
+#: tuxpilot.py:2403
+msgid "Gateway"
+msgstr ""
+
+#: tuxpilot.py:2405
+msgid "DNS servers"
+msgstr ""
+
+#: tuxpilot.py:2407
+msgid "MAC address"
+msgstr ""
+
+#: tuxpilot.py:2409
+msgid "Driver"
+msgstr ""
+
+#: tuxpilot.py:2410
+msgid "Received / sent"
+msgstr ""
+
+#: tuxpilot.py:2421
+#, python-brace-format
+msgid "Wi-Fi could not be switched: {error}"
+msgstr ""
+
+#: tuxpilot.py:2424
+msgid "Wi-Fi is switching on …"
+msgstr ""
+
+#: tuxpilot.py:2424
+msgid "Wi-Fi is switching off …"
+msgstr ""
+
+#: tuxpilot.py:2434
+msgid "Lighting"
+msgstr ""
+
+#: tuxpilot.py:2435
+msgid "Set via systemd-logind, without any root privileges"
+msgstr ""
+
+#: tuxpilot.py:2438
+msgid "Screen"
+msgstr ""
+
+#: tuxpilot.py:2439
+msgid "Keyboard"
+msgstr ""
+
+#: tuxpilot.py:2457
+msgid "Not found"
+msgstr ""
+
+#: tuxpilot.py:2463
+msgid "Power"
+msgstr ""
+
+#: tuxpilot.py:2466
+msgid "Power profile"
+msgstr ""
+
+#: tuxpilot.py:2488
+msgid "Stay awake"
+msgstr ""
+
+#: tuxpilot.py:2489
+msgid "Prevents screen lock and suspend while active"
+msgstr ""
+
+#: tuxpilot.py:2499
+msgid "Keyboard color"
+msgstr ""
+
+#: tuxpilot.py:2500
+#, python-brace-format
+msgid "{n} lighting zones or keys, TuxPilot sets one color for all of them"
+msgstr ""
+
+#: tuxpilot.py:2501
+msgid "Asks for your password via polkit"
+msgstr ""
+
+#: tuxpilot.py:2537
+msgid "Keyboard color set"
+msgstr ""
+
+#: tuxpilot.py:2541
+msgid "Could not set the keyboard color"
+msgstr ""
+
+#: tuxpilot.py:2547
+msgid "TLP manages power, so the profiles are hidden here."
+msgstr ""
+
+#: tuxpilot.py:2549
+msgid "tuned manages power. With tuned-ppd the profiles appear here."
+msgstr ""
+
+#: tuxpilot.py:2550
+#, python-brace-format
+msgid "power-profiles-daemon is not running. Install it with: {command}"
+msgstr ""
+
+#: tuxpilot.py:2561
+#, python-brace-format
+msgid "Could not set brightness: {error}"
+msgstr ""
+
+#: tuxpilot.py:2566
+#, python-brace-format
+msgid "Switching the profile failed: {error}"
+msgstr ""
+
+#: tuxpilot.py:2579
+msgid "TuxPilot: Stay awake"
+msgstr ""
+
+#: tuxpilot.py:2580
+msgid "Your laptop stays awake until you switch this off again"
+msgstr ""
+
+#: tuxpilot.py:2601 tuxpilot.py:2973
+msgid "Processes"
+msgstr ""
+
+#: tuxpilot.py:2602
+msgid "CPU share of the total power of all cores"
+msgstr ""
+
+#: tuxpilot.py:2619 tuxpilot.py:2650
+msgid "End process"
+msgstr ""
+
+#: tuxpilot.py:2647
 #, python-brace-format
 msgid "PID {pid} · {cpu} % CPU"
 msgstr ""
 
-#: tuxpilot.py:2154
+#: tuxpilot.py:2650
 msgid "Belongs to another user"
 msgstr ""
 
-#: tuxpilot.py:2162
+#: tuxpilot.py:2658
 #, python-brace-format
 msgid "End “{name}”?"
 msgstr ""
 
-#: tuxpilot.py:2163
+#: tuxpilot.py:2659
 #, python-brace-format
 msgid "PID {pid} receives a SIGTERM. Unsaved data in this program may be lost."
 msgstr ""
 
-#: tuxpilot.py:2169
+#: tuxpilot.py:2665
 msgid "Cancel"
 msgstr ""
 
-#: tuxpilot.py:2170
+#: tuxpilot.py:2666
 msgid "End"
 msgstr ""
 
-#: tuxpilot.py:2185
+#: tuxpilot.py:2681
 #, python-brace-format
 msgid "{name} (PID {pid}) has been ended"
 msgstr ""
 
-#: tuxpilot.py:2187
+#: tuxpilot.py:2683
 msgid "The process is no longer running"
 msgstr ""
 
-#: tuxpilot.py:2189
+#: tuxpilot.py:2685
 msgid "No permission, the process belongs to another user"
 msgstr ""
 
-#: tuxpilot.py:2200
+#: tuxpilot.py:2696
 msgid "Clean up"
 msgstr ""
 
-#: tuxpilot.py:2201
+#: tuxpilot.py:2697
 msgid "Actions with a shield icon ask for your password via polkit"
 msgstr ""
 
-#: tuxpilot.py:2209
+#: tuxpilot.py:2705
 msgid "Package cache"
 msgstr ""
 
-#: tuxpilot.py:2221
+#: tuxpilot.py:2717
 msgid "System journal"
 msgstr ""
 
-#: tuxpilot.py:2222
+#: tuxpilot.py:2718
 msgid "Shrink to 200 MB"
 msgstr ""
 
-#: tuxpilot.py:2223
+#: tuxpilot.py:2719
 msgid "Thumbnail cache"
 msgstr ""
 
-#: tuxpilot.py:2229
+#: tuxpilot.py:2725
 msgid "Unused Flatpak runtimes"
 msgstr ""
 
-#: tuxpilot.py:2236
+#: tuxpilot.py:2732
 msgid ""
 "Installed as a dependency, but no longer needed by anything. Please check "
 "the list before removing."
 msgstr ""
 
-#: tuxpilot.py:2240
+#: tuxpilot.py:2736
 msgid "Orphaned packages"
 msgstr ""
 
-#: tuxpilot.py:2241
+#: tuxpilot.py:2737
 msgid "Checking …"
 msgstr ""
 
-#: tuxpilot.py:2243
+#: tuxpilot.py:2739
 msgid "Copy command"
 msgstr ""
 
-#: tuxpilot.py:2255
+#: tuxpilot.py:2751
 msgid "Calculating …"
 msgstr ""
 
-#: tuxpilot.py:2295
+#: tuxpilot.py:2791
 #, python-brace-format
 msgid "Error while calculating: {error}"
 msgstr ""
 
-#: tuxpilot.py:2302
+#: tuxpilot.py:2798
 #, python-brace-format
 msgid "{size} in {n} package file"
 msgid_plural "{size} in {n} package files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tuxpilot.py:2306 tuxpilot.py:2312
+#: tuxpilot.py:2802 tuxpilot.py:2808
 msgid "No package cache found"
 msgstr ""
 
-#: tuxpilot.py:2316
+#: tuxpilot.py:2812
 #, python-brace-format
 msgid "{size} of logs"
 msgstr ""
 
-#: tuxpilot.py:2317
+#: tuxpilot.py:2813
 msgid "No persistent journal"
 msgstr ""
 
-#: tuxpilot.py:2325
+#: tuxpilot.py:2821
 msgid "Nothing unused"
 msgstr ""
 
-#: tuxpilot.py:2326
+#: tuxpilot.py:2822
 #, python-brace-format
 msgid "{n} unused runtime or extension"
 msgid_plural "{n} unused runtimes or extensions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tuxpilot.py:2336
+#: tuxpilot.py:2832
 msgid "Could not determine orphaned packages"
 msgstr ""
 
-#: tuxpilot.py:2340
+#: tuxpilot.py:2836
 msgid "No orphaned packages"
 msgstr ""
 
-#: tuxpilot.py:2341
+#: tuxpilot.py:2837
 msgid "All clean"
 msgstr ""
 
-#: tuxpilot.py:2345
+#: tuxpilot.py:2841
 #, python-brace-format
 msgid "{n} orphaned package"
 msgid_plural "{n} orphaned packages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tuxpilot.py:2347
+#: tuxpilot.py:2843
 msgid "Expand to see the list"
 msgstr ""
 
-#: tuxpilot.py:2358
-#, python-brace-format
-msgid "Could not start: {error}"
-msgstr ""
-
-#: tuxpilot.py:2367
+#: tuxpilot.py:2863
 #, python-brace-format
 msgid "Error: {error}"
 msgstr ""
 
-#: tuxpilot.py:2373
-msgid "Cancelled or not authorized"
-msgstr ""
-
-#: tuxpilot.py:2375
-#, python-brace-format
-msgid "Exit code {code}"
-msgstr ""
-
-#: tuxpilot.py:2376
+#: tuxpilot.py:2872
 #, python-brace-format
 msgid "Failed: {error}"
 msgstr ""
 
-#: tuxpilot.py:2395
+#: tuxpilot.py:2891
 msgid "Journal shrunk to 200 MB"
 msgstr ""
 
-#: tuxpilot.py:2405
+#: tuxpilot.py:2901
 msgid "Thumbnails deleted, they are recreated when needed"
 msgstr ""
 
-#: tuxpilot.py:2413
+#: tuxpilot.py:2909
 msgid "Unused Flatpak runtimes removed"
 msgstr ""
 
-#: tuxpilot.py:2426
+#: tuxpilot.py:2922
 #, python-brace-format
 msgid "Copied: {command}"
 msgstr ""
 
-#: tuxpilot.py:2469
+#: tuxpilot.py:2967
 msgid "Overview"
 msgstr ""
 
-#: tuxpilot.py:2471
+#: tuxpilot.py:2969
 msgid "Thermals"
 msgstr ""
 
-#: tuxpilot.py:2472
+#: tuxpilot.py:2970
 msgid "Storage"
 msgstr ""
 
-#: tuxpilot.py:2473
+#: tuxpilot.py:2971
 msgid "Network"
 msgstr ""
 
-#: tuxpilot.py:2474
+#: tuxpilot.py:2972
 msgid "Controls"
 msgstr ""
 
-#: tuxpilot.py:2476
+#: tuxpilot.py:2974
 msgid "Cleanup"
 msgstr ""
 
-#: tuxpilot.py:2485
+#: tuxpilot.py:2986
 msgid "System Default"
 msgstr ""
 
-#: tuxpilot.py:2488
+#: tuxpilot.py:2989
 msgid "Language"
 msgstr ""
 
-#: tuxpilot.py:2490
+#: tuxpilot.py:2991
 msgid "About TuxPilot"
 msgstr ""
 
-#: tuxpilot.py:2491
+#: tuxpilot.py:2992
 msgid "Quit"
 msgstr ""
 
-#: tuxpilot.py:2494
+#: tuxpilot.py:2995
 msgid "Main Menu"
 msgstr ""
 
-#: tuxpilot.py:2543
+#: tuxpilot.py:3043
 msgid "Restart TuxPilot to switch the language."
 msgstr ""
 
-#: tuxpilot.py:2587
+#: tuxpilot.py:3088
 #, python-brace-format
 msgid "CPU at {temp} °C"
 msgstr ""
 
-#: tuxpilot.py:2588
+#: tuxpilot.py:3089
 msgid ""
-"Your MacBook is getting very hot right now. A look at the process list shows "
+"Your laptop is getting very hot right now. A look at the process list shows "
 "who is to blame."
 msgstr ""
 
-#: tuxpilot.py:2635
+#: tuxpilot.py:3136
 msgid ""
-"Control center for your Intel MacBook under Linux: battery, thermals, fans, "
-"brightness, power profiles, processes and system maintenance."
+"Control center for Linux laptops with Intel processors: battery and charge "
+"limit, thermals, brightness, power profiles, processes and system "
+"maintenance. A spin-off of MacPilot."
 msgstr ""
 
-#: tuxpilot.py:2638
+#: tuxpilot.py:3140
 msgid "translator-credits"
 msgstr ""
 
-#: tuxpilot.py:2647
+#: tuxpilot.py:3149
 #, python-brace-format
 msgid "{app} {version} – diagnostics (sysfs: {sys})"
 msgstr ""
 
-#: tuxpilot.py:2649
+#: tuxpilot.py:3153
 msgid "not found"
 msgstr ""
 
-#: tuxpilot.py:2650
+#: tuxpilot.py:3154
 #, python-brace-format
-msgid "Device:   {model}  [{product}]"
+msgid "Device:   {model}"
 msgstr ""
 
-#: tuxpilot.py:2651
+#: tuxpilot.py:3158
 #, python-brace-format
 msgid "System:   {distro}, kernel {kernel}"
 msgstr ""
 
-#: tuxpilot.py:2652
+#: tuxpilot.py:3159
 #, python-brace-format
 msgid "Language: {lang}"
 msgstr ""
 
-#: tuxpilot.py:2656
+#: tuxpilot.py:3163
+#, python-brace-format
+msgid "Processor: {model} ({vendor}, {n} threads)"
+msgstr ""
+
+#: tuxpilot.py:3166
+msgid "Not an Intel processor, TuxPilot is built for Intel laptops."
+msgstr ""
+
+#: tuxpilot.py:3168
+#, python-brace-format
+msgid "cpufreq:   driver {driver}, status {status}, governor {governor}"
+msgstr ""
+
+#: tuxpilot.py:3171
+#, python-brace-format
+msgid "range {min} to {max} GHz, turbo {turbo}"
+msgstr ""
+
+#: tuxpilot.py:3173
+msgid "on"
+msgstr ""
+
+#: tuxpilot.py:3173
+msgid "off"
+msgstr ""
+
+#: tuxpilot.py:3174
+#, python-brace-format
+msgid "EPP:       {epp}  (available: {choices})"
+msgstr ""
+
+#: tuxpilot.py:3179
+#, python-brace-format
+msgid ""
+"Graphics:  {driver} on {card}, now {act} MHz (requested {cur}), range {min} "
+"to {max} MHz"
+msgstr ""
+
+#: tuxpilot.py:3183
+#, python-brace-format
+msgid "Graphics:  {state}"
+msgstr ""
+
+#: tuxpilot.py:3183
+msgid "no readable Intel graphics (i915/xe) found"
+msgstr ""
+
+#: tuxpilot.py:3186
 #, python-brace-format
 msgid "Battery:  {path}"
 msgstr ""
 
-#: tuxpilot.py:2660
+#: tuxpilot.py:3190
 #, python-brace-format
 msgid "{capacity} %, {status}, health {health} %, cycles {cycles}"
 msgstr ""
 
-#: tuxpilot.py:2663
+#: tuxpilot.py:3200
+#, python-brace-format
+msgid "Charge limit service: {state}"
+msgstr ""
+
+#: tuxpilot.py:3201
+msgid "installed"
+msgstr ""
+
+#: tuxpilot.py:3201
+msgid "not installed"
+msgstr ""
+
+#: tuxpilot.py:3204
+#, python-brace-format
+msgid "Managed by: {service}"
+msgstr ""
+
+#: tuxpilot.py:3207
+msgid "hwmon chips:"
+msgstr ""
+
+#: tuxpilot.py:3212
+#, python-brace-format
+msgid "Thermal zones: {zones}"
+msgstr ""
+
+#: tuxpilot.py:3213
 #, python-brace-format
 msgid "Temperature sensors: {n}"
 msgstr ""
 
-#: tuxpilot.py:2667
+#: tuxpilot.py:3217
 #, python-brace-format
 msgid "Fans: {n}"
 msgstr ""
 
-#: tuxpilot.py:2671
+#: tuxpilot.py:3223
+#, python-brace-format
+msgid "TUXEDO drivers: {modules}, /dev/tuxedo_io {io}"
+msgstr ""
+
+#: tuxpilot.py:3224
+msgid "not loaded"
+msgstr ""
+
+#: tuxpilot.py:3224
+msgid "present"
+msgstr ""
+
+#: tuxpilot.py:3224
+msgid "missing"
+msgstr ""
+
+#: tuxpilot.py:3226
+msgid ""
+"Fan speeds are only available via ioctl (tuxedo_io), TuxPilot doesn’t use "
+"that."
+msgstr ""
+
+#: tuxpilot.py:3230
 #, python-brace-format
 msgid "Display backlight:  {path}"
 msgstr ""
 
-#: tuxpilot.py:2672
+#: tuxpilot.py:3231
 #, python-brace-format
 msgid "Keyboard backlight: {path}"
 msgstr ""
 
-#: tuxpilot.py:2675
+#: tuxpilot.py:3233
+#, python-brace-format
+msgid "{n} LED, "
+msgid_plural "{n} LEDs, "
+msgstr[0] ""
+msgstr[1] ""
+
+#: tuxpilot.py:3234
+#, python-brace-format
+msgid "RGB ({channels}), color {color}"
+msgstr ""
+
+#: tuxpilot.py:3235
+msgid "single color"
+msgstr ""
+
+#: tuxpilot.py:3238
 #, python-brace-format
 msgid "Power profiles:     {profiles}, active: {active}"
 msgstr ""
 
-#: tuxpilot.py:2678
+#: tuxpilot.py:3241
 #, python-brace-format
 msgid "Power profiles:     {hint}"
 msgstr ""
 
-#: tuxpilot.py:2680
+#: tuxpilot.py:3243
 #, python-brace-format
 msgid "Distribution family: {family}"
 msgstr ""
 
-#: tuxpilot.py:2681
+#: tuxpilot.py:3244
 #, python-brace-format
 msgid "Package manager:     {name}"
 msgstr ""
 
-#: tuxpilot.py:2682
+#: tuxpilot.py:3245
 #, python-brace-format
 msgid "Flatpak:             {state}"
 msgstr ""
 
-#: tuxpilot.py:2682 tuxpilot.py:2683 tuxpilot.py:2695
+#: tuxpilot.py:3245 tuxpilot.py:3258
 msgid "yes"
 msgstr ""
 
-#: tuxpilot.py:2682 tuxpilot.py:2683 tuxpilot.py:2695
+#: tuxpilot.py:3245 tuxpilot.py:3258
 msgid "no"
 msgstr ""
 
-#: tuxpilot.py:2683
-#, python-brace-format
-msgid "Apple hardware:      {state}"
-msgstr ""
-
-#: tuxpilot.py:2685
+#: tuxpilot.py:3247
 #, python-brace-format
 msgid "udisks2:             {state}"
 msgstr ""
 
-#: tuxpilot.py:2686
+#: tuxpilot.py:3248
 #, python-brace-format
 msgid "{n} drive"
 msgid_plural "{n} drives"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tuxpilot.py:2689
+#: tuxpilot.py:3251
 msgid "no SMART data"
 msgstr ""
 
-#: tuxpilot.py:2695
+#: tuxpilot.py:3258
 #, python-brace-format
 msgid "NetworkManager:      {state}"
 msgstr ""

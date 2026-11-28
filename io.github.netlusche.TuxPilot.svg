@@ -1,26 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3b4a6b"/>
-      <stop offset="1" stop-color="#1c2236"/>
+      <stop offset="0" stop-color="#2a6f6b"/>
+      <stop offset="1" stop-color="#123a3f"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d2a2e"/>
+      <stop offset="1" stop-color="#081a1d"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2433"/>
+      <stop offset="1" stop-color="#0f141d"/>
     </linearGradient>
     <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0">
       <stop offset="0" stop-color="#33d17a"/>
       <stop offset="0.55" stop-color="#f6d32d"/>
       <stop offset="1" stop-color="#ff7800"/>
     </linearGradient>
-    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#151a29"/>
-      <stop offset="1" stop-color="#0c0f18"/>
-    </linearGradient>
   </defs>
   <rect x="8" y="14" width="112" height="106" rx="24" fill="url(#side)"/>
   <rect x="8" y="8" width="112" height="106" rx="24" fill="url(#bg)"/>
-  <rect x="8.5" y="8.5" width="111" height="105" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
-  <path d="M33.2 85.8 A36 36 0 1 1 94.8 85.8" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="11" stroke-linecap="round"/>
-  <path d="M33.2 85.8 A36 36 0 0 1 89.5 37.4" fill="none" stroke="url(#arc)" stroke-width="11" stroke-linecap="round"/>
-  <path d="M61.5 64.8 L84 44 L66.6 69.6 Z" fill="#ffffff"/>
-  <circle cx="64" cy="67" r="7.5" fill="#ffffff"/>
-  <circle cx="64" cy="67" r="3" fill="#3b4a6b"/>
-  <rect x="48" y="92" width="32" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.35"/>
+  <rect x="8.5" y="8.5" width="111" height="105" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
+  <!-- Laptop-Deckel mit Display -->
+  <rect x="26" y="26" width="76" height="52" rx="6" fill="#dfe7ea"/>
+  <rect x="30" y="30" width="68" height="44" rx="3" fill="url(#screen)"/>
+  <!-- Anzeige im Display -->
+  <path d="M47.7 64.3 A20 20 0 1 1 80.3 64.3" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="6" stroke-linecap="round"/>
+  <path d="M47.7 64.3 A20 20 0 0 1 76.7 39.6" fill="none" stroke="url(#arc)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M62.6 53.4 L74 42.6 L65.4 56.0 Z" fill="#ffffff"/>
+  <circle cx="64" cy="55" r="4.2" fill="#ffffff"/>
+  <!-- Unterteil -->
+  <path d="M18 82 H110 L104 92 Q102.5 94.5 99.5 94.5 H28.5 Q25.5 94.5 24 92 Z" fill="#c3cfd3"/>
+  <rect x="54" y="84.5" width="20" height="3.5" rx="1.75" fill="#8fa1a7"/>
 </svg>
