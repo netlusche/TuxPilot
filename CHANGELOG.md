@@ -1,53 +1,33 @@
 # Changelog
 
-All notable changes to MacPilot are documented here.
+All notable changes to TuxPilot are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [1.2.0] – 2026-11-28
+TuxPilot is a spin-off of [MacPilot](https://github.com/netlusche/MacPilot). Its history up to MacPilot 1.2.0 is part of this repository, the changes before TuxPilot 1.0.0 are listed in [MacPilot’s changelog](https://github.com/netlusche/MacPilot/blob/main/CHANGELOG.md).
+
+## [1.0.0] – 2026-11-28
+
+First release of TuxPilot, the control center for Linux laptops with Intel processors, based on MacPilot 1.2.0.
 
 ### Added
-- **Storage tab**: live drive activity (read and write) as a graph, all mounted file systems with free space and usage, and drive health (SMART) via udisks2 without root: status, temperature, power-on hours, bad sectors, firmware and serial number.
-- **Network tab**: live throughput (download and upload) as a graph with totals since system start, Wi-Fi details (SSID, signal, frequency band, link speed, driver), IPv4 and IPv6 addresses, gateway, DNS servers and MAC address. Ethernet and VPN interfaces show up automatically.
-- **Wi-Fi switch** on the network tab (via NetworkManager, no password needed). Greyed out with a hint if Wi-Fi is blocked by hardware.
-- Fallback without NetworkManager: addresses, gateway and DNS from `ip` and `/etc/resolv.conf`, signal from `/proc/net/wireless`.
-- Overview shows free space on the system drive and the current network throughput below the model name.
-- `--diagnose` also lists udisks2 drives, file systems, NetworkManager and network interfaces.
-- History graphs can show two lines and scale automatically.
+- **Charge limit** on the battery page: *Stop charging at* (`charge_control_end_threshold`), *Start charging below* (`charge_control_start_threshold`) and *Charging mode* (`charge_types`), shown only if the kernel offers them. *Apply* writes all values with one `pkexec` call. Read-only if TLP or the TUXEDO Control Center manage the thresholds.
+- **Charge limit service** (`./install.sh --charge-service`, after asking): a systemd unit and a small root-owned script restore the limit after boot and after resume. TuxPilot keeps `/etc/tuxpilot/charge-limit.conf` in sync on every change. `--remove-charge-service` and `--uninstall` remove it again.
+- **Processor and graphics** on the thermals page (display only): current frequency and range, `intel_pstate` driver and status, governor, energy performance preference (EPP), Turbo Boost and the Intel graphics frequency for `i915` and `xe`.
+- **Keyboard colour** for RGB keyboards via `multi_intensity`, one colour for all zones or keys, with one password prompt.
+- Overview shows the **Intel graphics frequency** instead of the fan gauge if no fan sensors exist.
+- Device name from DMI with sensible fallbacks (Lenovo `product_version`, board name when `product_name` only repeats the vendor, e.g. *TUXEDO N150CU*), processor model from `/proc/cpuinfo` in the overview.
+- Sensor names for Intel laptops: platform controller (`pch_*`), NVMe, Wi-Fi, ACPI zone, ThinkPad and Dell embedded controller, memory modules, `x86_pkg_temp` thermal zone as a fallback for `coretemp`. CPU cores are numbered without gaps on hybrid CPUs.
+- Hint on the thermals page when there are no fan sensors, with a separate explanation when the TUXEDO drivers only offer `/dev/tuxedo_io`.
+- Hint for non-Intel processors in the overview, in `--diagnose` and in the installer. Installer hint for missing TUXEDO drivers (with the package command on Manjaro).
+- `--diagnose` lists DMI fields, CPU vendor and threads, cpufreq driver, status, governor and EPP, graphics frequencies and their sysfs path, charge limit attributes and service, all hwmon chips with their drivers, thermal zones, keyboard LEDs with RGB channels and the TUXEDO driver state.
+- **Testing without hardware**: test profiles for a TUXEDO N150CU (from the real device), the same with tuxedo-drivers, a ThinkPad X1 Carbon Gen 13 and a Dell Latitude 7450, fake system services on a private D-Bus, `tools/run-profile.sh`, `tools/test.py` (incl. every page under Xvfb), `tools/screenshots.sh` and `tools/check.py`.
+- New app icon and palette icon.
 
 ### Changed
-- Eight tabs: Overview, Battery, Thermals, Storage, Network, Controls, Processes, Cleanup. The English label of the maintenance tab is now “Cleanup” (German stays „Wartung“).
-- Storage usage moved from the maintenance tab to the new storage tab.
-- The tab bar moves to the bottom below a window width of about 1160 px, the default window is a bit wider (1220 px).
+- Name, app ID `io.github.netlusche.TuxPilot`, gettext domain, config folder `~/.config/tuxpilot`, environment variable `TUXPILOT_SYSFS` and icon prefix `tuxpilot-*`.
+- The battery page explains health without Apple’s cycle guideline. A cycle count of 0 is shown as *not reported by the battery*.
+- Fan texts no longer mention the SMC, the embedded controller controls the fans.
+- Overview card subtitles are limited to 18 characters, so five cards always fit in a row (long battery states like *Not charging (on power adapter)* pushed a card into the next row before).
 
-## [1.1.0] – 2026-11-28
-
-### Added
-- **English user interface.** MacPilot now speaks English and German and follows the system language (German for German systems, English otherwise).
-- **Language menu** in the main menu (System Default, Deutsch, English), takes effect after a restart.
-- **Support for common distributions** on the maintenance page: package cache, second clean-up and orphaned packages for pacman (Arch/Manjaro), apt (Debian/Ubuntu/Linux Mint) and dnf (Fedora). Orphaned packages are still only listed, with an extra warning for apt.
-- **Flatpak clean-up**: count and remove unused Flatpak runtimes and extensions.
-- **Clearer power profile hint**: explains whether TLP or tuned is active, or which package to install.
-- **Installer detects the distribution** and prints the matching package command, checks for libadwaita 1.4 or newer and points out a missing `applesmc` module. Messages in English and German, app menu entry with German name and description.
-- **Model names for all Intel MacBooks up to 2015** (MacBook Pro 2008 to 2015, MacBook Air 2010 to 2015, MacBook 2010 and 2015).
-- Hint on the overview when running on non-Apple hardware.
-- `--diagnose` also shows language, distribution family, package manager, Flatpak and Apple hardware detection.
-- Translation workflow with gettext (`po/`, `locale/`, `tools/update-translations.sh`).
-- English README (`README.md`) and German README (`README.de.md`) with a supported hardware table and screenshots in both languages.
-
-### Changed
-- Focus clearly defined: **Intel MacBooks up to 2015** running Linux.
-- Numbers, units (RPM / U/min) and durations follow the interface language.
-- Package manager output is parsed with `LC_ALL=C`, independent of the system language.
-
-### Fixed
-- Singular forms in German and English (e.g. “1 day” / „1 Tag“, “1 orphaned package” / „1 verwaistes Paket“).
-
-## [1.0.0] – 2026-11-27
-
-### Added
-- First release: overview with gauges and history, battery, thermals with heat warning, controls for brightness, power profiles and “stay awake”, processes, maintenance for Arch/Manjaro.
-- German user interface, installer for `~/.local`.
-
-[1.2.0]: https://github.com/netlusche/MacPilot/releases/tag/v1.2.0
-[1.1.0]: https://github.com/netlusche/MacPilot/releases/tag/v1.1.0
-[1.0.0]: https://github.com/netlusche/MacPilot/releases/tag/v1.0.0
+### Removed
+- Everything Apple-specific: MacBook model names, SMC sensor names, `applesmc` hints, Apple’s 1000-cycle guideline and the note for non-Apple devices.
